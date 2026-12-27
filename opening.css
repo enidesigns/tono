@@ -1,0 +1,250 @@
+/* The opening screen: one real message, rewritten live in each voice. */
+
+.opening {
+  --voice: #D3331A;
+  --on-voice: #fff;
+  height: 100svh;
+  min-height: 620px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 48px;
+  position: relative;
+  overflow: hidden;
+}
+.opening[data-voice="professional"] { --voice: #0E5A3E; }
+.opening[data-voice="direct"]       { --voice: #FFC61A; --on-voice: #161618; }
+.opening[data-voice="detailed"]     { --voice: #1D43DC; }
+
+.opening.active {
+  display: grid;
+  grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 40px;
+}
+
+.opening .logo-dot { color: var(--voice); transition: color .3s; }
+#homeBtn { background: none; border: 0; font-family: inherit; cursor: pointer; }
+
+.opening-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 88px;
+}
+.opening-bar .ink-btn { display: none; }
+
+.ink-btn {
+  border: 0;
+  border-radius: 999px;
+  background: #161618;
+  color: #fff;
+  font: 600 17px/1 var(--font);
+  padding: 19px 28px;
+  cursor: pointer;
+  transition: background .15s;
+}
+.ink-btn:hover { background: #36363B; }
+.ink-btn-small { font-size: 15px; padding: 13px 18px; }
+
+/* ── Words ── */
+.opening-words { align-self: center; padding-bottom: 88px; }
+.opening-words h1 {
+  font-size: clamp(40px, 4.6vw, 62px);
+  font-weight: 650;
+  line-height: 1.03;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.opening-words p {
+  margin: 22px 0 32px;
+  max-width: 400px;
+  font-size: 19px;
+  line-height: 1.45;
+  color: var(--subtext);
+}
+
+/* ── Phone. It runs off the bottom of the screen. ── */
+.opening-stage { position: relative; }
+.phone {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  width: 392px;
+  height: 860px;
+  padding: 11px;
+  border-radius: 62px;
+  background: #0B0B0C;
+  box-shadow: 0 0 0 1.5px #55555B, 0 40px 70px -30px rgb(22 22 24 / .4);
+}
+.phone-screen {
+  height: 100%;
+  border-radius: 51px;
+  background: #F6F6F8;
+  padding: 0 14px;
+  overflow: hidden;
+}
+.phone-status {
+  height: 58px;
+  padding: 6px 16px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 650;
+  position: relative;
+}
+.phone-status i {
+  position: absolute;
+  left: 50%;
+  top: 13px;
+  translate: -50% 0;
+  width: 108px;
+  height: 31px;
+  border-radius: 20px;
+  background: #0B0B0C;
+}
+.phone-status svg { width: 46px; }
+
+.bill { padding: 18px 8px 20px; display: flex; flex-direction: column; font-size: 15px; color: var(--subtext); }
+.bill strong { font-size: 38px; font-weight: 650; letter-spacing: -.04em; line-height: 1.2; color: var(--text); }
+
+.message {
+  background: #fff;
+  border-radius: 30px;
+  overflow: hidden;
+  transition: height .38s cubic-bezier(.3, .8, .3, 1);
+}
+.message-inner { padding: 20px; }
+.message-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 15px;
+  background: var(--voice);
+  color: var(--on-voice);
+  transition: background .3s, color .3s;
+}
+.message-icon svg { width: 24px; }
+.message h2 { margin: 16px 0 6px; font-size: 23px; font-weight: 650; line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; }
+.message p { font-size: 16px; line-height: 1.42; color: #55555C; }
+.message-main,
+.message-other { text-align: center; font-size: 16px; font-weight: 600; border-radius: 18px; }
+.message-main { margin-top: 18px; padding: 15px; background: var(--voice); color: var(--on-voice); transition: background .3s, color .3s; }
+.message-other { padding: 14px 0 0; color: var(--text); }
+
+/* Each word of a new line comes into focus on its own. */
+.word { display: inline-block; animation: word-in .34s cubic-bezier(.2, .7, .3, 1) both; animation-delay: calc(var(--n) * 14ms); }
+@keyframes word-in { from { opacity: 0; filter: blur(5px); } }
+
+.bill-rows { margin-top: 10px; padding: 6px 20px; background: #fff; border-radius: 26px; font-size: 16px; }
+.bill-rows div { display: flex; justify-content: space-between; padding: 14px 0; }
+.bill-rows span + span { color: var(--subtext); }
+
+/* ── Voice picker ── */
+.voices {
+  position: absolute;
+  right: calc(48px + (100% - 136px) / 4);
+  bottom: 28px;
+  translate: 50% 0;
+  display: flex;
+  padding: 6px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(22 22 24 / .1), 0 16px 36px -10px rgb(22 22 24 / .32);
+  isolation: isolate;
+}
+.voices legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.voices label { position: relative; cursor: pointer; }
+.voices input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.voices span {
+  display: block;
+  padding: 15px 20px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  color: #55555C;
+  white-space: nowrap;
+  transition: color .2s;
+}
+.voices label:hover span { color: var(--text); }
+.voices input:checked + span { color: var(--on-voice); }
+.voices input:focus-visible + span { outline: 2px solid var(--text); outline-offset: 3px; }
+.voices-mark {
+  position: absolute;
+  z-index: -1;
+  top: 6px;
+  left: 0;
+  height: calc(100% - 12px);
+  border-radius: 999px;
+  background: var(--voice);
+  transition: transform .32s cubic-bezier(.3, .8, .3, 1), width .32s cubic-bezier(.3, .8, .3, 1), background .3s;
+}
+
+/* ── Phones and narrow windows ── */
+@media (max-width: 900px) {
+  .opening { padding: 0 20px; max-width: 560px; }
+  .opening.active { grid-template: auto auto 1fr / minmax(0, 1fr); }
+  .opening-bar { height: 72px; }
+  .opening-bar .ink-btn { display: block; }
+  .opening-words { padding: 6px 0 24px; }
+  .opening-words h1 { font-size: clamp(31px, 8.9vw, 44px); }
+  .opening-words p { margin: 10px 0 0; font-size: 16px; }
+  .opening-words .ink-btn { display: none; }
+  .phone { width: min(100%, 372px); padding: 9px; border-radius: 54px; }
+  .phone-screen { border-radius: 45px; padding: 0 10px; }
+  .phone-status { height: 50px; }
+  .phone-status i { top: 10px; width: 96px; height: 28px; }
+  .bill { padding: 8px 10px 12px; }
+  .bill strong { font-size: 32px; }
+  .message-inner { padding: 16px; }
+  .message h2 { margin-top: 12px; font-size: 21px; }
+  .voices { position: fixed; z-index: 2; right: 50%; bottom: max(18px, env(safe-area-inset-bottom)); }
+  .voices span { padding: 15px 13px; font-size: 15px; }
+}
+/* Short phones: the browser's own bars take a lot of the height, so the message comes first. */
+@media (max-width: 900px) and (max-height: 830px) {
+  .opening-bar { height: 62px; }
+  .opening-words { padding: 0 0 16px; }
+  .opening-words h1 { font-size: clamp(27px, 7.7vw, 36px); }
+  .opening-words p { display: none; }
+  .phone-status { height: 44px; padding-top: 4px; }
+  .phone-status i { top: 8px; width: 88px; height: 25px; }
+  .bill { flex-direction: row; align-items: baseline; justify-content: space-between; padding: 6px 10px 10px; }
+  .bill strong { order: -1; font-size: 24px; }
+  .bill-to { display: none; }
+  .message-inner { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; padding: 14px; }
+  .message-inner > :not(.message-icon, h2) { grid-column: 1 / -1; }
+  .message-icon { width: 38px; height: 38px; border-radius: 13px; }
+  .message h2 { margin: 0; font-size: 19px; }
+  .message p { margin-top: 10px; font-size: 15px; }
+  .message-main { margin-top: 12px; padding: 13px; }
+  .message-other { padding-top: 11px; }
+}
+@media (max-width: 900px) and (max-height: 620px) {
+  .voices { bottom: 10px; }
+  .opening-words { padding-bottom: 12px; }
+}
+
+/* Short laptop windows: the phone starts higher and its header is tighter. */
+@media (min-width: 901px) and (max-height: 750px) {
+  .opening-stage { margin-top: -60px; }
+  .phone-status { height: 54px; }
+  .bill { padding: 8px 8px 12px; }
+  .bill strong { font-size: 32px; }
+  .message-inner { padding: 16px; }
+  .message-icon { width: 38px; height: 38px; border-radius: 13px; }
+  .message h2 { margin-top: 12px; }
+  .message-main { margin-top: 14px; padding: 13px; }
+  .message-other { padding-top: 11px; }
+  .voices { bottom: 18px; }
+}
+@media (max-width: 370px) { .voices span { padding: 14px 9px; font-size: 14px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .word { animation: none; }
+  .message, .voices-mark, .message-icon, .message-main, .opening .logo-dot { transition: none; }
+}

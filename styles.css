@@ -1,6 +1,6 @@
 /* ─── Reset & Variables ─────────────────────────────────────────────────── */
 
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..800&display=swap');
 
 *, *::before, *::after {
   box-sizing: border-box;
@@ -9,14 +9,14 @@
 }
 
 :root {
-  --cyan:        #22C9F5;
-  --cyan-hover:  #0BB5E0;
-  --cyan-soft:   #E8F9FE;
-  --canvas:      #F6F5F1;
+  --cyan:        #161618;
+  --cyan-hover:  #36363B;
+  --cyan-soft:   #F1F1F3;
+  --canvas:      #ECECEF;
   --card:        #FFFFFF;
-  --text:        #1A1A2E;
-  --subtext:     #8B8FA8;
-  --border:      #E8E6E1;
+  --text:        #161618;
+  --subtext:     #66666E;
+  --border:      #DEDEE3;
   --blush:       #F2C4CE;
   --lavender:    #C9C0E0;
   --yellow:      #FAE5A0;
@@ -28,7 +28,7 @@
   --radius-card: 20px;
   --radius-pill: 999px;
   --radius-sm:   10px;
-  --font:        'Outfit', sans-serif;
+  --font:        'Schibsted Grotesk', system-ui, sans-serif;
 
   --transition-fast: 0.15s ease;
   --transition-med:  0.18s ease;

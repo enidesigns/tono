@@ -115,6 +115,7 @@ document.addEventListener('keydown', e => {
 function showStep(n) {
   document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
   document.getElementById('step' + n).classList.add('active');
+  document.body.classList.toggle('is-opening', n === 0);
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
