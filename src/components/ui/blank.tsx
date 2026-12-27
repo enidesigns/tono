@@ -46,7 +46,7 @@ export function Blank({ label, example, value, longest, onChange }: BlankProps) 
       suppressContentEditableWarning
       onInput={read}
       onKeyDown={(event) => event.key === "Enter" && event.preventDefault()}
-      className="cursor-text rounded-[10px] bg-chosen shadow-frame box-decoration-clone px-2.5 py-1 font-semibold wrap-anywhere whitespace-pre-wrap outline-none empty:inline-block empty:bg-[#ebebf0] empty:leading-[1.3] empty:whitespace-nowrap empty:font-normal empty:text-[#716d7a] empty:before:content-[attr(data-example)] focus:ring-2 focus:ring-ring"
+      className="cursor-text rounded-[10px] bg-chosen shadow-frame box-decoration-clone px-2.5 py-1 font-semibold wrap-anywhere whitespace-pre-wrap outline-none empty:inline-block empty:bg-white empty:shadow-[inset_0_0_0_1.5px_#c9c9d3] empty:hover:shadow-[inset_0_0_0_1.5px_#8d8a97] empty:focus:shadow-none empty:leading-[1.3] empty:whitespace-nowrap empty:font-normal empty:text-[#716d7a] empty:before:content-[attr(data-example)] focus:ring-2 focus:ring-ring"
     />
   );
 }
