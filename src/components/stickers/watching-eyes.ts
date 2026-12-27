@@ -1,4 +1,4 @@
-// Makes every character on the page look towards the mouse.
+// Makes every character on the page look towards the mouse, or at the words while someone types.
 import { useEffect } from "react";
 
 /** Where a pupil sits when nobody is moving the mouse, and how far it may go without leaving the eye. */
@@ -12,7 +12,7 @@ export function useWatchingEyes(): void {
     if (!matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return;
     let frame = 0;
 
-    function look(event: PointerEvent) {
+    function look({ x, y }: { x: number; y: number }) {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         // Everything is measured first and moved after, so the browser only works out the layout once.
@@ -20,7 +20,7 @@ export function useWatchingEyes(): void {
           const eye = pupil.closest<SVGGElement>(".eye-place");
           const place = eye?.getScreenCTM();
           if (!place) return null;
-          const mouse = new DOMPoint(event.clientX, event.clientY).matrixTransform(place.inverse());
+          const mouse = new DOMPoint(x, y).matrixTransform(place.inverse());
           const distance = Math.hypot(mouse.x, mouse.y);
           const pull = 1 / Math.max(distance, FAR);
           return { pupil, x: mouse.x * pull * REACH.x - REST.x, y: mouse.y * pull * REACH.y - REST.y };
@@ -29,16 +29,28 @@ export function useWatchingEyes(): void {
       });
     }
 
+    /** Follows the typing, roughly: the end of a short line, or the far side of a long one. */
+    function read({ target }: Event) {
+      if (!(target instanceof HTMLElement) || !target.matches("textarea, [role=textbox]")) return;
+      const box = target.getBoundingClientRect();
+      const length = (target instanceof HTMLTextAreaElement ? target.value : target.textContent ?? "").length;
+      look({ x: box.left + Math.min(length * 9, box.width), y: box.top + box.height / 2 });
+    }
+
     function rest() {
       cancelAnimationFrame(frame);
       for (const pupil of document.querySelectorAll<SVGElement>(".pupil")) pupil.style.transform = "";
     }
 
     window.addEventListener("pointermove", look, { passive: true });
+    document.addEventListener("focusin", read);
+    document.addEventListener("input", read);
     document.documentElement.addEventListener("pointerleave", rest);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("pointermove", look);
+      document.removeEventListener("focusin", read);
+      document.removeEventListener("input", read);
       document.documentElement.removeEventListener("pointerleave", rest);
     };
   }, []);

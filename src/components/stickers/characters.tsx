@@ -14,7 +14,7 @@ interface EyesProps {
 }
 
 /** Eyes looking up, with a smile or a straight mouth. */
-function Eyes({ gap, y, size = 1, isFlat = false }: EyesProps) {
+export function Eyes({ gap, y, size = 1, isFlat = false }: EyesProps) {
   return (
     <>
       {[-1, 1].map((side) => (
