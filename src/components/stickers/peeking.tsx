@@ -1,83 +1,88 @@
-// The stickers tucked behind the glass frame: things you meet in an app, peeking over its top edge.
+// The stickers tucked behind the sides of the glass frame. Same family as the welcome page, but their own words.
 import { Eyes } from "./characters";
-import { INK } from "./shapes";
+import { INK, SHAPES } from "./shapes";
 import { Sticker, type Place } from "./sticker";
 
 const centred = { textAnchor: "middle" } as const;
 
-const TOAST = "M-56 64V-6C-84-14-84-64-40-66H40C84-64 84-14 56-6V64Q56 74 46 74H-46Q-56 74-56 64Z";
-const BUBBLE = "M-58-46H58Q84-46 84-20V16Q84 42 58 42H-8L-38 72L-34 42H-58Q-84 42-84 16V-20Q-84-46-58-46Z";
-const PENCIL = "M-8-82Q0-92 8-82L38-34V120H-38V-34Z";
-
-/** A slice of toast, for toast notifications. */
-function ToastSticker(place: Place) {
+function HiAgainSticker(place: Place) {
   return (
-    <Sticker {...place} cut={<path d={TOAST} />}>
-      <path d={TOAST} fill="#b9773f" />
-      <path d={TOAST} fill="#ffe3a6" transform="translate(0 1) scale(.86)" />
-      <Eyes gap={23} y={-24} />
+    <Sticker {...place} cut={<path d={SHAPES.bubble} />}>
+      <path d={SHAPES.bubble} fill={INK.green} />
+      <text {...centred} y="4" fontSize="50" className="font-chunky" fill={INK.softPink}>hi</text>
+      <text {...centred} x="4" y="29" fontSize="33" className="font-script" fill={INK.yellow}>again!</text>
     </Sticker>
   );
 }
 
-/** The pencil that does the writing. */
-function PencilSticker(place: Place) {
+function AreYouSureSticker(place: Place) {
   return (
-    <Sticker {...place} cut={<path d={PENCIL} />}>
-      <path d={PENCIL} fill={INK.yellow} />
-      <path d="M-8-82Q0-92 8-82L38-34Q28-44 19-34Q10-44 0-34Q-10-44-19-34Q-28-44-38-34Z" fill="#ffdcb0" />
-      <path d="M-8-82Q0-92 8-82L18-66H-18Z" fill={INK.black} />
-      <Eyes gap={17} y={-8} size={0.8} />
+    <Sticker {...place} cut={<path d={SHAPES.burst} />}>
+      <path d={SHAPES.burst} fill={INK.yellow} />
+      <text {...centred} y="-12" fontSize="25" className="font-script" fill={INK.green}>are you</text>
+      <text {...centred} y="21" fontSize="35" className="font-stout" letterSpacing="-1" fill={INK.pink}>sure?</text>
     </Sticker>
   );
 }
 
-function PsstSticker(place: Place) {
+function AlmostThereSticker(place: Place) {
   return (
-    <Sticker {...place} cut={<path d={BUBBLE} />}>
-      <path d={BUBBLE} fill="#c7b5ff" />
-      <text {...centred} y="12" fontSize="47" className="font-chunky" fill={INK.black}>psst…</text>
+    <Sticker {...place} cut={<path d={SHAPES.ticket} />}>
+      <path d={SHAPES.ticket} fill={INK.blue} />
+      <text {...centred} y="0" fontSize="35" className="font-chunky" fill="#fff">almost</text>
+      <text {...centred} x="4" y="29" fontSize="36" className="font-script" fill={INK.lime}>there</text>
     </Sticker>
   );
 }
 
-/** The key that gets you out of anything. */
-function EscapeKeySticker(place: Place) {
+function NoRushSticker(place: Place) {
   return (
-    <Sticker {...place} cut={<rect x="-56" y="-56" width="112" height="116" rx="24" />}>
-      <rect x="-56" y="-56" width="112" height="116" rx="24" fill={INK.blue} />
-      <rect x="-45" y="-51" width="90" height="88" rx="18" fill={INK.sky} />
-      <text {...centred} y="4" fontSize="36" fontWeight="700" letterSpacing="-1" fill={INK.black}>esc</text>
+    <Sticker {...place} cut={<circle r="66" />}>
+      <circle r="66" fill={INK.softPink} />
+      <circle r="56" fill="none" stroke={INK.green} strokeWidth="2.5" />
+      <text {...centred} y="6" fontSize="46" className="font-poster" fill={INK.green}>NO</text>
+      <text {...centred} x="2" y="32" fontSize="35" className="font-script" fill="#d8347f">rush</text>
     </Sticker>
   );
 }
 
-function SwitchSticker(place: Place) {
+/** An exclamation mark, cousin of the question mark. It is not one of the tones. */
+function ExclamationSticker(place: Place) {
   return (
-    <Sticker {...place} cut={<rect x="-78" y="-42" width="156" height="84" rx="42" />}>
-      <rect x="-78" y="-42" width="156" height="84" rx="42" fill={INK.mint} />
-      <circle cx="36" r="33" fill="#fff" />
-      <text {...centred} x="-30" y="13" fontSize="38" className="font-chunky" fill="#fff">on</text>
+    <Sticker {...place} cut={<><path d={SHAPES.exclamation} /><circle cy="74" r="43" /></>}>
+      <path d={SHAPES.exclamation} fill={INK.mint} />
+      <circle cy="74" r="43" fill={INK.mint} />
+      <Eyes gap={17} y={68} size={0.76} />
     </Sticker>
   );
 }
 
-/** Sits directly above the frame. Whatever hangs below its edge is seen through the glass. */
+/**
+ * Goes just before the frame, inside the same box, so the frame covers the inner part of each sticker.
+ * Every place is measured in pixels from the frame's own edge.
+ */
 export function PeekingStickers() {
+  const side = "absolute top-0 hidden h-px w-px overflow-visible select-none min-[1320px]:block";
+  const corner = "absolute top-0 h-px w-px overflow-visible select-none min-[1320px]:hidden";
   return (
-    <>
-      <svg viewBox="0 0 1000 100" className="peeking hidden w-full overflow-visible select-none sm:block" aria-hidden="true">
-        <EscapeKeySticker x={128} y={76} turn={-9} />
-        <ToastSticker x={318} y={84} turn={5} />
-        <PsstSticker x={512} y={60} turn={-5} />
-        <PencilSticker x={694} y={90} turn={8} />
-        <SwitchSticker x={868} y={74} turn={-8} />
+    <div aria-hidden="true" className="peeking">
+      {/* Both sides, where there is room */}
+      <svg className={`${side} left-0 [--out:-8px]`}>
+        <HiAgainSticker x={-66} y={150} turn={-10} />
+        <ExclamationSticker x={-60} y={540} turn={-10} />
       </svg>
-      <svg viewBox="0 0 360 64" className="peeking block w-full overflow-visible select-none sm:hidden" aria-hidden="true">
-        <ToastSticker x={72} y={54} turn={-6} size={0.64} />
-        <PsstSticker x={186} y={36} turn={4} size={0.62} />
-        <PencilSticker x={290} y={56} turn={8} size={0.66} />
+      <svg className={`${side} right-0 [--out:8px]`}>
+        <AreYouSureSticker x={70} y={110} turn={9} />
+        <AlmostThereSticker x={66} y={400} turn={-9} size={0.9} />
+        <NoRushSticker x={54} y={670} turn={8} />
       </svg>
-    </>
+      {/* Two small ones on the top corners of narrow screens */}
+      <svg className={`${corner} left-0`}>
+        <HiAgainSticker x={60} y={-27} turn={-8} size={0.58} />
+      </svg>
+      <svg className={`${corner} right-0`}>
+        <AreYouSureSticker x={-58} y={-25} turn={9} size={0.58} />
+      </svg>
+    </div>
   );
 }

@@ -1,7 +1,6 @@
 // The page with the tool on it, and the short wait while Tono writes.
 import BackIcon from "~icons/lucide/arrow-left";
 import { Character } from "@/components/stickers/characters";
-import { SideStickers } from "@/components/stickers/scenes";
 import { Button } from "@/components/ui/button";
 import { Header } from "@/components/ui/header";
 import { PageTitle } from "@/components/ui/page-title";
@@ -13,7 +12,6 @@ import type { Writer } from "./use-writer";
 export function WritePage({ writer }: { writer: Writer }) {
   return (
     <div className="relative overflow-x-clip pb-16">
-      <SideStickers scene="tool" />
       <Header>
         <Button variant="white" onClick={() => goTo("/")}><BackIcon className="arrow-back" /> Home</Button>
       </Header>

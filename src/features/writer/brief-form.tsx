@@ -58,8 +58,8 @@ export function BriefForm({ writer }: { writer: Writer }) {
 
   return (
     <div>
-      <PeekingStickers />
-      <div className="relative">
+      <div className="relative max-[1320px]:mt-12">
+        <PeekingStickers />
         <div aria-hidden="true" className="glass-colour absolute inset-0 rounded-4xl" />
         <form
           onSubmit={submit}

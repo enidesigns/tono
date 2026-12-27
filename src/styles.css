@@ -48,9 +48,9 @@
 }
 @keyframes blink { 50% { transform: scaleY(.08); } }
 
-/* Stickers behind the glass also come up a little. */
+/* Stickers behind the glass also slide out a little. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .peeking .reacts:hover .sticker-body { transform: translateY(-9px) rotate(var(--tilt)) scale(1.03); }
+  .peeking .reacts:hover .sticker-body { transform: translateX(var(--out, 0px)) rotate(var(--tilt)) scale(1.03); }
 }
 
 /* Soft colour that shows through the glass, taken from the stickers. */

@@ -60,6 +60,15 @@ export const SHAPES = {
   flower: polar((angle) => 60 + 5 * Math.cos(9 * angle)),
   scallop14: polar((angle) => 62 + 12 * Math.abs(Math.cos(7 * angle))),
   scallop16: polar((angle) => 61 + 10 * Math.abs(Math.cos(8 * angle))),
+  /** Sixteen straight points, like a price burst. */
+  burst: `${Array.from({ length: 32 }, (_, index) => {
+    const angle = (index / 32) * Math.PI * 2;
+    const radius = index % 2 ? 62 : 76;
+    return `${index ? "L" : "M"}${(Math.sin(angle) * radius).toFixed(1)} ${(-Math.cos(angle) * radius).toFixed(1)}`;
+  }).join("")}Z`,
+  bubble: "M0-52C48-52 78-32 78-3C78 26 48 44 6 44C-4 44-10 43-18 42C-28 56-42 64-60 66C-50 56-47 46-48 34C-68 26-78 12-78-3C-78-32-48-52 0-52Z",
+  ticket: "M-74-46H74Q84-46 84-36V-14A14 14 0 0 0 84 14V36Q84 46 74 46H-74Q-84 46-84 36V14A14 14 0 0 0-84-14V-36Q-84-46-74-46Z",
+  exclamation: "M-34-74C-38-106 38-106 34-74L20 8C17 24-17 24-20 8Z",
   stamp: stamp(170, 86, 17),
   heart: "M0 34C-52 2-46-36-20-36C-7-36 0-25 0-17C0-25 7-36 20-36C46-36 52 2 0 34Z",
   cursor: "M-22-30L30-4L6 6L-6 30Z",
