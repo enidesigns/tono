@@ -12,7 +12,7 @@ import { FrameCharacters, SideGroups, TopGroup } from "./welcome-stickers";
 export function WelcomePage({ writer }: { writer: Writer }) {
   const { tone, isOpening, pick } = useSpeaking();
   return (
-    <div className="overflow-x-clip pb-16">
+    <div className="overflow-x-clip pb-12">
       <div className="relative mx-auto max-w-380">
         <Header>
           <Button variant="outline" onClick={() => goTo("/write")}>Open Tono</Button>
@@ -49,6 +49,11 @@ export function WelcomePage({ writer }: { writer: Writer }) {
           <BriefForm writer={writer} />
         </div>
       </main>
+
+      {/* Who made it */}
+      <footer className="px-5 pt-12 text-center text-[15px] text-muted-foreground">
+        Made by <span className="font-semibold text-foreground">Eniola Olaniyi</span>
+      </footer>
     </div>
   );
 }
