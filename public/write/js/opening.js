@@ -71,10 +71,15 @@ opening.querySelectorAll('[data-start]').forEach(button => {
     textarea.focus();
   });
 });
-document.getElementById('homeBtn').addEventListener('click', () => { showStep(0); placeMark(); });
+document.getElementById('homeBtn').addEventListener('click', () => { location.href = '/'; });
 
 // Browsers can remember the last choice after a refresh, so start from what is checked.
 function settle() { setVoice(opening.querySelector('.voices input:checked').value, true); }
 settle();
 document.fonts?.ready.then(settle);
 window.addEventListener('resize', () => { if (opening.classList.contains('active')) { message.parentElement.style.height = 'auto'; settle(); } });
+
+// The React opening links here with the chosen voice in the address, so start on the form.
+const chosen = new URLSearchParams(location.search).get('voice');
+document.querySelector(`.tone-card[data-tone="${LINES[chosen] ? chosen : 'warm'}"]`).click();
+showStep(1);

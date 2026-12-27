@@ -1,0 +1,82 @@
+/* Tono's design system: every colour, corner, shadow and glass effect is named here once. */
+@import "tailwindcss";
+
+/* Phone-sized windows, and the short ones among them. */
+@custom-variant phone (@media (width < 40rem));
+@custom-variant short (@media (width < 40rem) and (height < 740px));
+@custom-variant tiny (@media (width < 40rem) and (height < 600px));
+
+@theme inline {
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: #fff;
+  --color-card-foreground: var(--foreground);
+  --color-muted: #f1f1f4;
+  --color-muted-foreground: #6b6b76;
+  --color-faint: #9b9ba6;
+  --color-secondary: #f1f1f4;
+  --color-secondary-foreground: var(--foreground);
+  --color-primary: var(--foreground);
+  --color-primary-foreground: #fff;
+  --color-border: #e6e6eb;
+  --color-ring: var(--voice);
+  --color-voice: var(--voice);
+  --color-voice-deep: var(--voice-deep);
+  --color-voice-tint: var(--voice-tint);
+  --color-good: #178a50;
+
+  --shadow-card: 0 0 0 .5px rgb(30 30 50 / .05), 0 1px 2px rgb(30 30 50 / .04), 0 6px 16px -8px rgb(30 30 50 / .08);
+  --shadow-lift: 0 0 0 .5px rgb(30 30 50 / .06), 0 2px 4px rgb(30 30 50 / .04), 0 18px 36px -12px rgb(30 30 50 / .2);
+  --shadow-voice: inset 0 1px 0 rgb(255 255 255 / .35), inset 0 0 0 1px rgb(255 255 255 / .1), 0 1px 2px rgb(30 30 50 / .16), 0 10px 20px -8px var(--voice);
+  --shadow-ink: inset 0 1px 0 rgb(255 255 255 / .2), 0 1px 2px rgb(30 30 50 / .2), 0 14px 26px -12px rgb(30 30 50 / .5);
+}
+
+:root {
+  --background: #eeeef1;
+  --foreground: #1e1e26;
+}
+
+/* Each voice sets its button colour and the light behind the phone. */
+[data-voice] { --voice: #d63a78; --voice-deep: #bd2a65; --voice-tint: #fdeaf2; --glow-a: #ffb3cf; --glow-b: #ffd9a3; }
+[data-voice="professional"] { --voice: #4a5af0; --voice-deep: #3a48d6; --voice-tint: #ebedff; --glow-a: #a9b8ff; --glow-b: #a8e6ea; }
+[data-voice="direct"] { --voice: #26262e; --voice-deep: #131318; --voice-tint: #ececf0; --glow-a: #c6c9d4; --glow-b: #ffe08a; }
+[data-voice="detailed"] { --voice: #7a45e0; --voice-deep: #6531c9; --voice-tint: #f1eafe; --glow-a: #c9b0ff; --glow-b: #a9d8ff; }
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background font-sans text-foreground antialiased; }
+  button { cursor: pointer; }
+}
+
+/* Frosted glass: it blurs and brightens what is behind, with a lit top edge. */
+@utility glass {
+  background: linear-gradient(rgb(255 255 255 / .72), rgb(255 255 255 / .46));
+  backdrop-filter: blur(22px) saturate(1.7);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .95),
+    inset 0 0 0 1px rgb(255 255 255 / .5),
+    0 0 0 .5px rgb(30 30 50 / .08),
+    0 2px 6px rgb(30 30 50 / .05),
+    0 22px 44px -16px rgb(30 30 50 / .26);
+}
+
+/* Height of the message area, so the open message always ends just above the voice bar. */
+.example { --room: clamp(330px, calc(100svh - 560px), 440px); }
+@media (width >= 64rem) { .example { --room: clamp(330px, calc(100svh - 330px), 510px); } }
+@media (width < 40rem) { .example { --room: clamp(250px, calc(100svh - 510px), 440px); } }
+@media (width < 40rem) and (height < 740px) { .example { --room: calc(100svh - 428px); } }
+@media (width < 40rem) and (height < 600px) { .example { --room: calc(100svh - 366px); } }
+
+/* Soft coloured light, changed by the voice. */
+.glow { transition: background-color .7s; }
+
+/* Each word of a new line comes into focus. */
+.word { display: inline-block; animation: word-in .36s cubic-bezier(.2, .7, .3, 1) both; animation-delay: calc(var(--n) * 14ms); }
+@keyframes word-in { from { opacity: 0; filter: blur(5px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .word { animation: none; }
+  .glow { transition: none; }
+}
