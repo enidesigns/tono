@@ -115,8 +115,8 @@ document.addEventListener('keydown', e => {
 function showStep(n) {
   document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
   document.getElementById('step' + n).classList.add('active');
-  document.body.classList.toggle('is-opening', n === 0);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  Eyes.setMood(n === 2 ? 'reading' : null);
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 function goBack() { showStep(1); }
@@ -178,6 +178,7 @@ function getErrorMessage(err) {
 function showError(err) {
   errorCard.innerHTML = `<strong>Couldn't generate copy.</strong> ${getErrorMessage(err)}`;
   errorCard.style.display = 'block';
+  Eyes.setMood('sorry');
   exportBar.classList.remove('visible');
   outputGrid.innerHTML = '';
 }
