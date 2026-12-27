@@ -1,6 +1,7 @@
 // Chooses the page to show.
 import { useEffect } from "react";
 import { StickerShadow } from "@/components/stickers/sticker";
+import { useWatchingEyes } from "@/components/stickers/watching-eyes";
 import { WelcomePage } from "@/features/welcome/welcome-page";
 import { ResultsPage } from "@/features/writer/results-page";
 import { useWriter, type Writer } from "@/features/writer/use-writer";
@@ -16,6 +17,7 @@ const TITLES: Record<Path, string> = {
 export function App() {
   const path = usePath();
   const writer = useWriter();
+  useWatchingEyes();
   useEffect(() => {
     document.title = TITLES[path];
   }, [path]);

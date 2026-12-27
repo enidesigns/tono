@@ -10,7 +10,7 @@ import { GrowingField } from "@/components/ui/growing-field";
 import { cn } from "@/lib/utils";
 import type { Brief } from "./ask-tono";
 import { COPY_TYPES, type CopyType } from "./copy-types";
-import { TONE_DETAILS, TONES } from "./tones";
+import { TONE_DETAILS, TONES, type Tone } from "./tones";
 import type { Writer } from "./use-writer";
 
 const LONGEST = 200;
@@ -22,6 +22,8 @@ export function BriefForm({ writer }: { writer: Writer }) {
   const [isContextOpen, setIsContextOpen] = useState(() => Object.values(brief.context).some(Boolean));
   // Which question still needs an answer, shown only after pressing the button.
   const [missing, setMissing] = useState<"product" | "types" | null>(null);
+  // The tone just picked, so its character can nod. Nobody nods when the page opens.
+  const [nodding, setNodding] = useState<Tone | null>(null);
   const productRef = useRef<HTMLTextAreaElement>(null);
   const problemRef = useRef<HTMLParagraphElement>(null);
 
@@ -91,11 +93,15 @@ export function BriefForm({ writer }: { writer: Writer }) {
         {missing === "product" && <Problem id="product-missing">Tell Tono what you’re building first.</Problem>}
 
         {/* Extra details as a sentence with blanks, only when asked for */}
-        <p id="context" hidden={!isContextOpen} className="mt-3 rounded-[20px] bg-muted shadow-frame px-5 py-4 text-[17px] leading-10 sm:text-[19px]">
+        <div id="context" inert={!isContextOpen} className={cn("grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none", isContextOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr] opacity-0")}>
+          <div className="-mx-1 overflow-hidden px-1">
+            <p className="mt-3 mb-1 rounded-[20px] bg-muted shadow-frame px-5 py-4 text-[17px] leading-10 sm:text-[19px]">
           These words are for the {blank("productArea", "Which part of it?", "checkout")} on the{" "}
           {blank("screenOrFlow", "Which screen?", "payment details")} screen, and the person reading is{" "}
           {blank("whoIsUser", "Who is using it?", "a first-time customer")}
-        </p>
+            </p>
+          </div>
+        </div>
       </div>
 
       {/* Choose a tone */}
@@ -113,8 +119,11 @@ export function BriefForm({ writer }: { writer: Writer }) {
                   chosenClass,
                 )}
               >
-                <input type="radio" name="tone" value={tone} checked={brief.tone === tone} onChange={() => change({ tone })} className="sr-only" />
-                <span className="flex w-14 shrink-0 justify-center @4xl:justify-start">
+                <input type="radio" name="tone" value={tone} checked={brief.tone === tone} onChange={() => {
+                    change({ tone });
+                    setNodding(tone);
+                  }} className="sr-only" />
+                <span data-speaking={nodding === tone} className="nod flex w-14 shrink-0 justify-center @4xl:justify-start">
                   <Character tone={tone} className="h-17 w-auto" />
                 </span>
                 <span>
@@ -151,7 +160,7 @@ export function BriefForm({ writer }: { writer: Writer }) {
               className={cn("group inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-full bg-muted shadow-frame px-4 text-[15.5px] font-medium transition-colors hover:bg-[#ececf0] has-checked:bg-chosen has-checked:pl-3", control)}
             >
               <input type="checkbox" checked={brief.types.includes(type)} onChange={() => toggle(type)} className="sr-only" />
-              <CheckIcon className="hidden size-4.5 group-has-checked:block" aria-hidden="true" />
+              <CheckIcon className="draw-tick hidden size-4.5 group-has-checked:block" aria-hidden="true" />
               {type}
             </label>
           ))}
@@ -160,7 +169,7 @@ export function BriefForm({ writer }: { writer: Writer }) {
       </fieldset>
 
       <Button type="submit" size="hero" className="mt-8 w-full">
-        Write my words <ArrowIcon />
+        Write my words <ArrowIcon className="arrow-next" />
       </Button>
       {problem && (
         <p ref={problemRef} role="alert" className="mt-4 rounded-2xl bg-[#fdeceb] px-5 py-3.5 text-center font-medium text-problem">

@@ -8,12 +8,14 @@ import { linesOf, type Copy, type CopyType } from "./copy-types";
 import { Preview } from "./preview";
 
 interface ResultCardProps {
+  /** Its place in the list. Later cards arrive a moment later. */
+  order: number;
   type: CopyType;
   copy: Copy;
   onRewrite: (type: CopyType) => Promise<void>;
 }
 
-export function ResultCard({ type, copy, onRewrite }: ResultCardProps) {
+export function ResultCard({ order, type, copy, onRewrite }: ResultCardProps) {
   const [isRewriting, setIsRewriting] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const lines = linesOf(copy[type]!);
@@ -30,7 +32,7 @@ export function ResultCard({ type, copy, onRewrite }: ResultCardProps) {
   }
 
   return (
-    <section aria-label={type} aria-busy={isRewriting} className="grid gap-2 rounded-4xl bg-white p-3 shadow-card md:grid-cols-2">
+    <section aria-label={type} aria-busy={isRewriting} style={{ animationDelay: `${Math.min(order, 5) * 80}ms` }} className="arrive grid gap-2 rounded-4xl bg-white p-3 shadow-card md:grid-cols-2">
       <div className="px-3 pt-3 pb-2 sm:px-5">
         {/* Name, write again, copy */}
         <header className="mb-3 flex items-center gap-2">

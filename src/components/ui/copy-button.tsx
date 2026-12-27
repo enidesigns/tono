@@ -31,7 +31,7 @@ export function CopyButton({ text, label, children, ...props }: CopyButtonProps)
   const said = state === "copied" ? "Copied" : state === "failed" ? "Couldn’t copy" : null;
   return (
     <Button {...props} onClick={() => void copy()} aria-label={children ? undefined : label} title={children ? undefined : (said ?? label)}>
-      {state === "copied" ? <CheckIcon /> : <CopyIcon />}
+      {state === "copied" ? <CheckIcon className="draw-tick" /> : <CopyIcon />}
       {children && <span>{said ?? children}</span>}
       <span className="sr-only" role="status">{children ? "" : said}</span>
     </Button>

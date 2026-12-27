@@ -1,5 +1,5 @@
 // One die-cut sticker: a soft shadow, a white edge around its outline, then the drawing.
-import { useId, type ReactNode } from "react";
+import { useId, type CSSProperties, type ReactNode } from "react";
 
 export interface Place {
   x: number;
@@ -16,7 +16,7 @@ interface StickerProps extends Place {
 
 export function Sticker({ x, y, turn = 0, size = 1, cut, children }: StickerProps) {
   return (
-    <g transform={`translate(${x} ${y}) rotate(${turn}) scale(${size})`} className="sticker reacts">
+    <g transform={`translate(${x} ${y}) rotate(${turn}) scale(${size})`} className="sticker reacts" style={{ "--wait": `${(x + y) % 450}ms` } as CSSProperties}>
       <g className={turn > 0 ? "sticker-body [--tilt:-6deg]" : "sticker-body [--tilt:6deg]"}>
         <g filter="url(#sticker-shadow)">
           <g className="sticker-edge">{cut}</g>

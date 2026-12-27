@@ -23,7 +23,7 @@ export function WelcomePage({ writer }: { writer: Writer }) {
           <TopGroup speaking={tone} onPick={pick} />
           <p className="relative mt-7 inline-block text-xl font-medium tracking-tight text-muted-foreground lg:mt-0 lg:text-[25px]" aria-hidden="true">
             Oops! Something went wrong.
-            <span className="absolute inset-x-[-8px] top-[54%] h-1 -rotate-1 rounded-full bg-accent" />
+            <span className="draw-line absolute inset-x-[-8px] top-[54%] h-1 -rotate-1 rounded-full bg-accent" />
           </p>
           <h1 className="sr-only">Tono writes the small words in your app, in one voice</h1>
           <p aria-hidden="true" className="mt-4 grid h-[3em] place-content-center text-[clamp(38px,10.6vw,60px)] leading-none font-semibold tracking-[-.05em] lg:text-[clamp(46px,4.8vw,66px)]">
@@ -34,7 +34,7 @@ export function WelcomePage({ writer }: { writer: Writer }) {
           <p className="mx-auto mt-6 max-w-100 text-lg leading-snug text-pretty text-[#4a4653] lg:text-xl">
             Tono writes the small words in your app, so every one sounds like you.
           </p>
-          <Button size="hero" className="mt-7" onClick={() => goTo("/write")}>Start writing <ArrowIcon /></Button>
+          <Button size="hero" className="mt-7" onClick={() => goTo("/write")}>Start writing <ArrowIcon className="arrow-next" /></Button>
           <p className="mt-3 text-[15px] text-muted-foreground">Free. No sign up.</p>
         </section>
       </div>

@@ -37,7 +37,7 @@ function Speaker({ tone, speaking, onPick, ...place }: { tone: Tone } & Speaking
 
 /** One group on each side of the message, for laptops and larger. */
 export function SideGroups(speakingProps: SpeakingProps) {
-  const side = "absolute top-19 hidden w-[min(450px,calc((100vw-500px)/2))] overflow-visible select-none lg:block";
+  const side = "stick-on absolute top-19 hidden w-[min(450px,calc((100vw-500px)/2))] overflow-visible select-none lg:block";
   return (
     <>
       <svg viewBox="0 0 450 560" className={`${side} left-0`}>
@@ -72,7 +72,7 @@ export function SideGroups(speakingProps: SpeakingProps) {
 /** One smaller group above the message, for phones and tablets. */
 export function TopGroup(speakingProps: SpeakingProps): ReactNode {
   return (
-    <svg viewBox="0 0 390 196" className="mx-auto block w-full max-w-115 overflow-visible select-none lg:hidden">
+    <svg viewBox="0 0 390 196" className="stick-on mx-auto block w-full max-w-115 overflow-visible select-none lg:hidden">
       <TryAgainSticker x={330} y={30} turn={8} size={0.62} />
       <OopsSticker x={36} y={42} turn={-12} size={0.56} />
       <Speaker tone="detailed" x={92} y={112} turn={-6} size={0.6} {...speakingProps} />

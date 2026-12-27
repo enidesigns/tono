@@ -23,7 +23,7 @@ export function ResultsPage({ result, onRewrite }: { result: Result; onRewrite: 
     <div className="relative overflow-x-clip pb-32">
       <SideStickers scene="results" />
       <Header>
-        <Button variant="white" onClick={() => goTo("/")}><BackIcon /> Start over</Button>
+        <Button variant="white" onClick={() => goTo("/")}><BackIcon className="arrow-back" /> Start over</Button>
       </Header>
       <main className="relative mx-auto max-w-250 px-4 sm:px-6 lg:px-0">
         {/* Who wrote it, and for what */}
@@ -35,8 +35,8 @@ export function ResultsPage({ result, onRewrite }: { result: Result; onRewrite: 
           </div>
         </div>
         <div className="grid gap-4">
-          {brief.types.filter((type) => copy[type]).map((type) => (
-            <ResultCard key={type} type={type} copy={copy} onRewrite={onRewrite} />
+          {brief.types.filter((type) => copy[type]).map((type, index) => (
+            <ResultCard key={type} order={index} type={type} copy={copy} onRewrite={onRewrite} />
           ))}
         </div>
       </main>

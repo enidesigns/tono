@@ -15,7 +15,7 @@ export function WritePage({ writer }: { writer: Writer }) {
     <div className="relative overflow-x-clip pb-16">
       <SideStickers scene="tool" />
       <Header>
-        <Button variant="white" onClick={() => goTo("/")}><BackIcon /> Home</Button>
+        <Button variant="white" onClick={() => goTo("/")}><BackIcon className="arrow-back" /> Home</Button>
       </Header>
       <main className="relative mx-auto max-w-215 px-4 sm:px-6 lg:px-0">
         <PageTitle className="mb-6 text-center sm:-mt-3">What should we write?</PageTitle>
