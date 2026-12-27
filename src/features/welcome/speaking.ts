@@ -12,7 +12,7 @@ export const LINES: Record<Tone, string[]> = {
 const PAUSE = 3400;
 
 /** Goes through the four tones once, then rests on the first. Picking one stops it. */
-export function useSpeaking(): { tone: Tone; pick: (tone: Tone) => void } {
+export function useSpeaking(): { tone: Tone; isOpening: boolean; pick: (tone: Tone) => void } {
   const [turn, setTurn] = useState(0);
   const [picked, setPicked] = useState<Tone | null>(null);
 
@@ -22,5 +22,7 @@ export function useSpeaking(): { tone: Tone; pick: (tone: Tone) => void } {
     return () => clearTimeout(timer);
   }, [turn, picked]);
 
-  return { tone: picked ?? TONES[turn % TONES.length], pick: setPicked };
+  // True until the message changes for the first time.
+  const isOpening = turn === 0 && !picked;
+  return { isOpening, tone: picked ?? TONES[turn % TONES.length], pick: setPicked };
 }

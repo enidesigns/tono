@@ -56,6 +56,10 @@
 .draw-line { transform-origin: left; animation: draw-line .45s cubic-bezier(.6, 0, .2, 1) .5s backwards; }
 @keyframes draw-line { from { transform: scaleX(0); } }
 
+/* The welcome text rises into place with them, one line at a time. */
+.rise { animation: rise .5s cubic-bezier(.2, .7, .2, 1) backwards; }
+@keyframes rise { from { opacity: 0; transform: translateY(20px); } }
+
 /* Small answers to a press or a choice. */
 .arrow-next, .arrow-back { transition: transform .2s ease-out; }
 button:hover .arrow-next { transform: translateX(4px); }
@@ -81,6 +85,6 @@ button:hover .arrow-back { transform: translateX(-3px); }
 @keyframes fade-in { from { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .nod[data-speaking="true"], .sway, .fade-in, .stick-on .sticker-body, .stick-on > path, .draw-line, .draw-tick path, .arrive { animation: none; }
+  .nod[data-speaking="true"], .sway, .fade-in, .stick-on .sticker-body, .stick-on > path, .draw-line, .draw-tick path, .arrive, .rise { animation: none; }
   .arrow-next, .arrow-back { transition: none; transform: none !important; }
 }
