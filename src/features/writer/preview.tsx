@@ -8,17 +8,16 @@ import InfoIcon from "~icons/lucide/info";
 import { cn } from "@/lib/utils";
 import type { Copy, CopyShapes, CopyType } from "./copy-types";
 
-/** Each colour, with a deeper shade of itself for the dots. */
 const BACKDROPS: Record<CopyType, string> = {
-  "Error messages": "bg-[#ffb3d9] [--dot:#f58cc0]",
-  "Warning messages": "bg-[#ffd27a] [--dot:#f0ae3c]",
-  "Empty states": "bg-[#d9f27e] [--dot:#b7da42]",
-  "Success states": "bg-[#9fe0bf] [--dot:#69c597]",
-  "Button labels": "bg-[#cbbcf8] [--dot:#a893ee]",
-  "Modal copy": "bg-[#ffbd98] [--dot:#f59763]",
-  "Toast notifications": "bg-[#8cc8ff] [--dot:#58a7f0]",
-  "Onboarding tooltips": "bg-[#f8ec7c] [--dot:#e3ce36]",
-  "404 / offline": "bg-[#c9ccd6] [--dot:#a6abbb]",
+  "Error messages": "bg-[#ffb3d9]",
+  "Warning messages": "bg-[#ffd27a]",
+  "Empty states": "bg-[#d9f27e]",
+  "Success states": "bg-[#9fe0bf]",
+  "Button labels": "bg-[#cbbcf8]",
+  "Modal copy": "bg-[#ffbd98]",
+  "Toast notifications": "bg-[#8cc8ff]",
+  "Onboarding tooltips": "bg-[#f8ec7c]",
+  "404 / offline": "bg-[#c9ccd6]",
 };
 
 type Drawings = { [Type in CopyType]: (value: CopyShapes[Type]) => ReactNode };
@@ -51,7 +50,7 @@ const DRAWINGS: Drawings = {
       <FakeButton>{primary}</FakeButton>
       <FakeButton className="bg-white text-foreground">{secondary}</FakeButton>
       <FakeButton className="bg-[#c4281e]">{destructive}</FakeButton>
-      <FakeButton className="bg-[#cbbcf8] text-foreground">{cancel}</FakeButton>
+      <FakeButton className="bg-transparent text-foreground">{cancel}</FakeButton>
     </div>
   ),
   "Modal copy": ({ title, body, "primary action": main, "secondary action": other }) => (
@@ -92,7 +91,7 @@ const DRAWINGS: Drawings = {
 /** One kind of copy on its coloured backdrop. The words are also listed beside it, so screen readers skip this. */
 export function Preview<Type extends CopyType>({ type, copy }: { type: Type; copy: Copy }) {
   return (
-    <div aria-hidden="true" className={cn("dotted grid min-h-70 min-w-0 grid-cols-[minmax(0,1fr)] place-items-center wrap-anywhere rounded-3xl px-4 py-8 sm:px-7", BACKDROPS[type])}>
+    <div aria-hidden="true" className={cn("grid min-h-70 min-w-0 grid-cols-[minmax(0,1fr)] place-items-center wrap-anywhere rounded-3xl px-4 py-8 sm:px-7", BACKDROPS[type])}>
       {DRAWINGS[type](copy[type] as CopyShapes[Type])}
     </div>
   );
