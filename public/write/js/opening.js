@@ -83,3 +83,5 @@ window.addEventListener('resize', () => { if (opening.classList.contains('active
 const chosen = new URLSearchParams(location.search).get('voice');
 document.querySelector(`.tone-card[data-tone="${LINES[chosen] ? chosen : 'warm'}"]`).click();
 showStep(1);
+const typed = new URLSearchParams(location.search).get('product');
+if (typed) { textarea.value = typed.slice(0, 200); textarea.dispatchEvent(new Event('input')); }

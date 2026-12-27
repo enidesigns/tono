@@ -21,7 +21,6 @@
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
-    "@iconify-json/fluent-color": "^1.2.21",
     "@iconify-json/solar": "^1.2.18",
     "@svgr/core": "^8.1.0",
     "@svgr/plugin-jsx": "^8.1.0",

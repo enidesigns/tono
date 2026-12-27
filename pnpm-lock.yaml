@@ -33,9 +33,6 @@ importers:
         specifier: ^3.7.3
         version: 3.7.3
     devDependencies:
-      '@iconify-json/fluent-color':
-        specifier: ^1.2.21
-        version: 1.2.21
       '@iconify-json/solar':
         specifier: ^1.2.18
         version: 1.2.18
@@ -165,9 +162,6 @@ packages:
 
   '@fontsource-variable/figtree@6.0.0':
     resolution: {integrity: sha512-fJjZUuNjKa3b/zyJzZC6+47M28sVtfJbaQjHziDSazPwhd+YpV9M967ygkPwVSvm6KHoZWBLG1aOruprrYh2Iw==}
-
-  '@iconify-json/fluent-color@1.2.21':
-    resolution: {integrity: sha512-VETjGx7BMpVsCR3HV5g5t6oBGZ92XKzIRClS5xUvDn1YHAkQTF9OyF/aFdtxYOC8JROoI1SNO/Ql6jZeK7mroA==}
 
   '@iconify-json/solar@1.2.18':
     resolution: {integrity: sha512-eF1s/laFsO8l/5a//vrfaCUfiDsuKPpZ1/rWhO0th2EOu9UvxOlRyMw4Ivik6EJgguz6+/NJuepSbPVOm666rg==}
@@ -2022,10 +2016,6 @@ snapshots:
   '@floating-ui/utils@0.2.13': {}
 
   '@fontsource-variable/figtree@6.0.0': {}
-
-  '@iconify-json/fluent-color@1.2.21':
-    dependencies:
-      '@iconify/types': 2.0.0
 
   '@iconify-json/solar@1.2.18':
     dependencies:

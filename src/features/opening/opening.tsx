@@ -1,76 +1,72 @@
-// Tono's opening screen: choose a voice and watch a whole app change how it talks.
-import { motion } from "motion/react";
-import { useState } from "react";
-import ReminderIcon from "~icons/fluent-color/calendar-clock-24";
-import DraftIcon from "~icons/fluent-color/document-24";
-import { Button } from "@/components/ui/button";
+// Tono's opening screen: type an app or pick one, choose a voice, and the whole phone changes how it talks.
+import { useRef } from "react";
+import { ObjectIcon } from "@/components/ui/object-icon";
+import { Composer } from "./composer";
 import { Phone } from "./phone";
+import { useTono } from "./use-tono";
 import { VoiceBar } from "./voice-bar";
-import { LINES, type Voice } from "./voices";
 import { Words } from "./words";
 
 export function Opening() {
-  // The voice every message on the screen is written in.
-  const [voice, setVoice] = useState<Voice>("warm");
-  const lines = LINES[voice];
-  const start = `/write/index.html?voice=${voice}`;
+  const { voice, subject, app, lines, isWriting, problem, changeVoice, chooseExample, writeOwn } = useTono();
+  const phoneRef = useRef<HTMLElement>(null);
+  const fullSet = `/write/index.html?${new URLSearchParams({ voice, ...(subject.kind === "own" && { product: subject.product }) })}`;
 
   return (
-    <main data-voice={voice} className="relative isolate h-svh min-h-155 phone:min-h-125 overflow-hidden">
-      {/* Coloured light behind the phone */}
-      <div className="glow absolute top-[-18%] right-[2%] -z-10 size-[min(56vw,820px)] rounded-full bg-(--glow-a) opacity-60 blur-[110px]" />
-      <div className="glow absolute right-[-10%] bottom-[-30%] -z-10 size-[min(48vw,700px)] rounded-full bg-(--glow-b) opacity-60 blur-[110px]" />
-
-      <div className="mx-auto grid h-full max-w-320 grid-rows-[auto_auto_1fr] px-5 lg:grid-cols-[minmax(0,1fr)_600px] lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:px-12">
+    <main data-voice={voice} className="relative overflow-hidden lg:h-svh lg:min-h-160">
+      <div className="mx-auto max-w-320 px-5 lg:grid lg:h-full lg:grid-cols-[minmax(0,1fr)_600px] lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:px-12">
         {/* Header */}
         <header className="flex h-18 items-center justify-between lg:col-span-2 lg:h-20">
           <span className="text-[26px] font-extrabold tracking-[-.05em]">tono</span>
-          <Button asChild variant="ink" size="bar" className="lg:hidden">
-            <a href={start}>Write mine</a>
-          </Button>
         </header>
 
-        {/* Words */}
-        <section className="pt-1 pb-6 lg:self-center lg:pb-24">
-          <h1 className="text-[clamp(30px,8.4vw,42px)] leading-[1.05] font-semibold tracking-[-.035em] text-balance lg:text-[clamp(44px,4.5vw,60px)]">
+        {/* Words, and the box to type in */}
+        <section className="pt-1 pb-10 lg:self-center lg:pb-16">
+          <h1 className="text-[clamp(34px,9.4vw,46px)] leading-[1.04] font-semibold tracking-[-.035em] text-balance lg:text-[clamp(42px,4.2vw,56px)]">
             Your app is always talking. Choose how it sounds.
           </h1>
-          <p className="mt-3 max-w-105 text-base leading-normal text-muted-foreground tiny:hidden lg:mt-5 lg:text-[19px]">
-            Tono writes the small words in your app, from errors to buttons, all in one voice.
+          <Composer
+            chosen={subject.kind === "example" ? subject.id : null}
+            isWriting={isWriting}
+            problem={problem}
+            onChoose={chooseExample}
+            onWrite={(product) => {
+              writeOwn(product);
+              if (window.innerWidth < 1024) phoneRef.current?.scrollIntoView({ behavior: "smooth" });
+            }}
+          />
+          <p className="mt-6 px-1 text-sm text-muted-foreground">
+            {subject.kind === "own" && lines && (
+              <a href={fullSet} className="mr-4 font-semibold text-foreground underline underline-offset-4">Write the full set</a>
+            )}
+            <a href="https://icons8.com" className="underline-offset-4 hover:underline">Icons by Icons8</a>
           </p>
-          <Button asChild variant="ink" size="hero" className="mt-8 max-lg:hidden">
-            <a href={start}>Write mine</a>
-          </Button>
         </section>
 
-        {/* The example app, with two more messages floating around it */}
-        <section className="relative example lg:-mt-14" aria-label="Example app">
-          <div className="absolute inset-x-0 top-0 mx-auto w-full max-w-94 lg:left-0">
-            <Phone voice={voice} />
+        {/* The app, with two more messages beside it */}
+        <section ref={phoneRef} className="example relative -mx-5 h-(--phone-room) scroll-mt-2 overflow-hidden px-5 lg:mx-0 lg:-mt-14 lg:h-auto lg:overflow-visible lg:px-0" aria-label="Example app">
+          <div className="mx-auto w-full max-w-94">
+            <Phone app={app} lines={lines} />
           </div>
 
-          <motion.div layout="position" className="glass absolute top-42 -right-20 w-54 rounded-3xl p-3.5 max-[82rem]:hidden">
-            <div className="flex items-center gap-2 text-[13px] font-medium text-muted-foreground">
-              <ReminderIcon className="size-5.5" aria-hidden />
-              Reminder
-              <span className="ml-auto">now</span>
-            </div>
-            <p className="mt-2.5 text-[15px] leading-snug font-semibold"><Words text={lines.reminder.title} /></p>
-            <p className="mt-0.5 text-sm leading-snug text-[#4b4b56]"><Words text={lines.reminder.body} /></p>
-          </motion.div>
+          <div className="absolute top-47 -right-18 w-52 rounded-3xl bg-white p-4 shadow-lift max-[82rem]:hidden">
+            <ObjectIcon name="bell" className="size-10" />
+            <p className="mt-2 text-[15px] leading-snug font-semibold"><Words text={lines?.reminder.title} /></p>
+            <p className="mt-0.5 text-sm leading-snug text-[#4b4b56]"><Words text={lines?.reminder.body} bar="w-40" /></p>
+          </div>
 
-          <motion.div layout="position" className="glass absolute top-86 -left-22 w-59 rounded-3xl p-3.5 max-[74rem]:hidden">
-            <DraftIcon className="size-6" aria-hidden />
-            <p className="mt-2 text-[15px] leading-snug font-semibold"><Words text={lines.remove.title} /></p>
-            <p className="mt-0.5 text-sm leading-snug text-[#4b4b56]"><Words text={lines.remove.body} /></p>
-          </motion.div>
+          <div className="absolute top-24 -left-20 w-52 rounded-3xl bg-white p-4 shadow-lift max-[82rem]:hidden">
+            <ObjectIcon name="trash" className="size-10" />
+            <p className="mt-2 text-[15px] leading-snug font-semibold"><Words text={lines?.remove.title} /></p>
+            <p className="mt-0.5 text-sm leading-snug text-[#4b4b56]"><Words text={lines?.remove.body} bar="w-36" /></p>
+          </div>
         </section>
       </div>
 
       {/* Voice switch */}
-      <div className="absolute inset-x-4 bottom-[max(16px,env(safe-area-inset-bottom))] flex justify-center lg:inset-x-0 lg:bottom-6 lg:mx-auto lg:max-w-320 lg:justify-end lg:px-12">
-        <div className="max-sm:w-full lg:flex lg:w-150 lg:justify-center">
-          <VoiceBar voice={voice} onChange={setVoice} />
+      <div className="pointer-events-none fixed inset-x-4 bottom-[max(14px,env(safe-area-inset-bottom))] z-10 flex justify-center lg:absolute lg:inset-x-0 lg:bottom-6 lg:mx-auto lg:max-w-320 lg:justify-end lg:px-12">
+        <div className="pointer-events-auto max-sm:w-full lg:flex lg:w-150 lg:justify-center">
+          <VoiceBar voice={voice} onChange={changeVoice} />
         </div>
       </div>
     </main>

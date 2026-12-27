@@ -18,9 +18,8 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
-        ink: "border-0 bg-linear-to-b from-[#3a3a45] to-[#1b1b22] text-white shadow-ink hover:brightness-115",
-        voice:
-          "border-0 bg-linear-to-b from-voice to-voice-deep text-white shadow-voice transition-[filter,transform] hover:brightness-108",
+        ink: "border-0 bg-foreground text-white hover:bg-[#36363f] disabled:bg-[#e6e6eb] disabled:text-[#767680] disabled:opacity-100",
+        voice: "border-0 bg-voice text-voice-ink",
         quiet: "border-0 bg-white text-foreground shadow-card hover:bg-muted",
       },
       size: {

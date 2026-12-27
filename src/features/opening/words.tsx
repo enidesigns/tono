@@ -1,9 +1,12 @@
-// Shows a line of text, bringing it in word by word whenever it changes.
+// Shows a line of text word by word, or a grey bar while Tono is still writing it.
 interface WordsProps {
-  text: string;
+  text?: string;
+  /** Width of the grey bar, as a class. */
+  bar?: string;
 }
 
-export function Words({ text }: WordsProps) {
+export function Words({ text, bar = "w-32" }: WordsProps) {
+  if (text === undefined) return <span className={`inline-block h-3.5 max-w-full animate-pulse rounded-full bg-[#e3e3e8] align-middle motion-reduce:animate-none ${bar}`} />;
   return (
     <span key={text}>
       {text.split(" ").map((word, index) => (
