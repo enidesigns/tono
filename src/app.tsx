@@ -1,0 +1,35 @@
+// Chooses the page to show.
+import { useEffect } from "react";
+import { StickerShadow } from "@/components/stickers/sticker";
+import { WelcomePage } from "@/features/welcome/welcome-page";
+import { ResultsPage } from "@/features/writer/results-page";
+import { useWriter, type Writer } from "@/features/writer/use-writer";
+import { WritePage, WritingScreen } from "@/features/writer/write-page";
+import { usePath, type Path } from "@/lib/use-path";
+
+const TITLES: Record<Path, string> = {
+  "/": "Tono: one voice for every word in your app",
+  "/write": "Write with Tono",
+  "/words": "Your words, by Tono",
+};
+
+export function App() {
+  const path = usePath();
+  const writer = useWriter();
+  useEffect(() => {
+    document.title = TITLES[path];
+  }, [path]);
+  return (
+    <>
+      <StickerShadow />
+      <Page path={path} writer={writer} />
+    </>
+  );
+}
+
+function Page({ path, writer }: { path: Path; writer: Writer }) {
+  if (path === "/") return <WelcomePage writer={writer} />;
+  if (path === "/write") return <WritePage writer={writer} />;
+  if (writer.isWriting) return <WritingScreen tone={writer.brief.tone} />;
+  return writer.result && <ResultsPage result={writer.result} onRewrite={writer.rewrite} />;
+}

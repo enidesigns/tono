@@ -1,67 +1,53 @@
-/* Tono's design system: every colour, corner, shadow and glass effect is named here once. */
+/* Tono's design system: every colour, font, corner and shadow is named here once. */
 @import "tailwindcss";
 
-/* Phone-sized windows. */
-@custom-variant phone (@media (width < 40rem));
+@theme {
+  --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
+  /* Only for the words printed on stickers. */
+  --font-chunky: "Caprasimo", serif;
+  --font-script: "Yellowtail", cursive;
+  --font-poster: "Anton", sans-serif;
+  --font-stout: "Bowlby One", sans-serif;
 
-@theme inline {
-  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  --color-background: #f4f4f6;
+  --color-foreground: #1f1d24;
+  --color-muted: #f4f4f6;
+  --color-muted-foreground: #5f5b68;
+  --color-ring: #1f1d24;
+  --color-accent: #ff6b1f;
+  --color-chosen: #d9f27e;
+  --color-problem: #b3261e;
 
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: #fff;
-  --color-card-foreground: var(--foreground);
-  --color-muted: #f1f1f4;
-  --color-muted-foreground: #6b6b76;
-  --color-faint: #9b9ba6;
-  --color-secondary: #f1f1f4;
-  --color-secondary-foreground: var(--foreground);
-  --color-primary: var(--foreground);
-  --color-primary-foreground: #fff;
-  --color-border: #e6e6eb;
-  --color-ring: var(--foreground);
-  --color-voice: var(--voice);
-  --color-voice-ink: var(--voice-ink);
-  --color-good: #178a50;
+  --shadow-card: 0 10px 40px rgb(30 30 45 / .06);
+  --shadow-float: 0 6px 22px rgb(30 25 50 / .12);
+  --shadow-bar: 0 12px 36px rgb(30 25 45 / .3);
 
-  --shadow-card: 0 0 0 .5px rgb(30 30 50 / .05), 0 1px 2px rgb(30 30 50 / .04), 0 6px 16px -8px rgb(30 30 50 / .08);
-  --shadow-lift: 0 0 0 .5px rgb(30 30 50 / .06), 0 2px 4px rgb(30 30 50 / .04), 0 18px 36px -12px rgb(30 30 50 / .2);
-  --shadow-phone: 0 0 0 1.5px #4a4a52, 0 40px 80px -30px rgb(30 30 50 / .45), 0 16px 32px -16px rgb(30 30 50 / .25);
+  --animate-spin-once: spin .9s linear infinite;
 }
-
-:root {
-  --background: #eeeef1;
-  --foreground: #1e1e26;
-}
-
-/* One flat colour for each voice's main button. */
-[data-voice] { --voice: #ffbf1f; --voice-ink: #1e1e26; }
-[data-voice="professional"] { --voice: #1668e3; --voice-ink: #fff; }
-[data-voice="direct"] { --voice: #1e1e26; --voice-ink: #fff; }
-[data-voice="detailed"] { --voice: #7647ea; --voice-ink: #fff; }
 
 @layer base {
-  * { @apply border-border; }
+  html { scroll-padding-top: 1rem; }
   body { @apply bg-background font-sans text-foreground antialiased; }
   button { cursor: pointer; }
 }
 
-/* Frosted glass for the voice bar, which sits over the phone. */
-@utility glass {
-  background: rgb(255 255 255 / .62);
-  backdrop-filter: blur(20px) saturate(1.6);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .6), 0 0 0 .5px rgb(30 30 50 / .1), 0 22px 44px -16px rgb(30 30 50 / .3);
-}
+/* A sticker's white edge is its own outline, thickened and painted white. */
+.sticker-edge * { fill: #fff; stroke: #fff; stroke-width: 16px; stroke-linejoin: round; stroke-linecap: round; }
+.sticker-edge .sticker-edge-wide * { stroke-width: 34px; }
 
-/* Height of the message area, so the open message ends just above the voice bar. */
-.example { --room: clamp(290px, calc(100svh - 312px), 440px); --phone-room: max(100svh - 8px, calc(var(--room) + 310px)); }
-@media (width >= 40rem) { .example { --phone-room: 780px; } }
-@media (width >= 64rem) { .example { --room: clamp(330px, calc(100svh - 335px), 500px); } }
+/* A character gives a small nod when its tone is speaking. */
+.nod { transform-box: fill-box; transform-origin: 50% 80%; }
+.nod[data-speaking="true"] { animation: nod .6s cubic-bezier(.3, .7, .3, 1); }
+@keyframes nod { 30% { transform: translateY(-9px) rotate(-3deg); } 65% { transform: translateY(1px) rotate(2deg); } }
 
-/* Each word of a new line comes into focus. */
-.word { display: inline-block; animation: word-in .36s cubic-bezier(.2, .7, .3, 1) both; animation-delay: calc(var(--n) * 14ms); }
-@keyframes word-in { from { opacity: 0; filter: blur(5px); } }
+/* The character that waits with you while Tono writes. */
+.sway { animation: sway 2.2s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+
+/* New words fade in place. */
+.fade-in { animation: fade-in .35s ease-out both; }
+@keyframes fade-in { from { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .word { animation: none; }
+  .nod[data-speaking="true"], .sway, .fade-in { animation: none; }
 }

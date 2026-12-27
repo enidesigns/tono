@@ -11,17 +11,19 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/figtree": "^6.0.0",
+    "@fontsource-variable/hanken-grotesk": "^6.0.0",
+    "@fontsource/anton": "^6.0.0",
+    "@fontsource/bowlby-one": "^6.0.0",
+    "@fontsource/caprasimo": "^6.0.0",
+    "@fontsource/yellowtail": "^6.0.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "motion": "^15.0.3",
-    "radix-ui": "^1.10.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
-    "@iconify-json/solar": "^1.2.18",
+    "@iconify-json/lucide": "^1.2.169",
     "@svgr/core": "^8.1.0",
     "@svgr/plugin-jsx": "^8.1.0",
     "@tailwindcss/vite": "^4.3.5",

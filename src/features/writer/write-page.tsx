@@ -1,0 +1,36 @@
+// The page with the tool on it, and the short wait while Tono writes.
+import { Character } from "@/components/stickers/characters";
+import { SideStickers } from "@/components/stickers/scenes";
+import { Button } from "@/components/ui/button";
+import { Header } from "@/components/ui/header";
+import { PageTitle } from "@/components/ui/page-title";
+import { BriefForm } from "./brief-form";
+import type { Tone } from "./tones";
+import type { Writer } from "./use-writer";
+
+export function WritePage({ writer }: { writer: Writer }) {
+  return (
+    <div className="relative overflow-x-clip pb-16">
+      <SideStickers scene="tool" />
+      <Header />
+      <main className="relative mx-auto max-w-215 px-4 sm:px-6 lg:px-0">
+        <PageTitle className="mb-6 text-center sm:-mt-3">What should we write?</PageTitle>
+        <BriefForm writer={writer} />
+      </main>
+    </div>
+  );
+}
+
+export function WritingScreen({ tone }: { tone: Tone }) {
+  return (
+    <div className="flex min-h-svh flex-col">
+      <Header />
+      <main className="flex flex-1 flex-col items-center justify-center px-6 pb-32 text-center" role="status">
+        <Character tone={tone} className="sway h-40 w-auto" />
+        <p className="mt-8 text-[32px] leading-tight font-semibold tracking-[-.04em]">Writing your words</p>
+        <p className="mt-2 text-lg text-muted-foreground">This takes a few seconds.</p>
+        <Button variant="white" className="mt-7" onClick={() => history.back()}>Cancel</Button>
+      </main>
+    </div>
+  );
+}
