@@ -14,7 +14,7 @@ export function WelcomePage({ writer }: { writer: Writer }) {
     <div className="overflow-x-clip pb-16">
       <div className="relative mx-auto max-w-380">
         <Header>
-          <Button onClick={() => goTo("/write")}>Open Tono</Button>
+          <Button variant="outline" onClick={() => goTo("/write")}>Open Tono</Button>
         </Header>
         <SideGroups speaking={tone} onPick={pick} />
 

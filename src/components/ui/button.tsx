@@ -9,8 +9,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         ink: "bg-foreground text-white hover:bg-[#3a3742]",
-        white: "bg-white text-foreground hover:bg-[#e9e9ed]",
-        quiet: "bg-muted text-foreground hover:bg-[#e6e6eb]",
+        outline: "text-foreground shadow-[inset_0_0_0_1.5px_var(--color-foreground)] hover:bg-white",
+        white: "bg-white text-foreground shadow-frame hover:bg-[#e9e9ed]",
+        quiet: "bg-muted text-foreground shadow-frame hover:bg-[#e6e6eb]",
         dim: "bg-[#3a3742] text-white hover:bg-[#4b4754] focus-visible:ring-white focus-visible:ring-offset-0",
         text: "text-foreground hover:underline underline-offset-4",
       },

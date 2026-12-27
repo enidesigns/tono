@@ -18,7 +18,9 @@
   --color-chosen: #d9f27e;
   --color-problem: #b3261e;
 
-  --shadow-card: 0 10px 40px rgb(30 30 45 / .06);
+  /* A hairline and a soft shadow, so grey boxes do not look flat. */
+  --shadow-frame: inset 0 0 0 1px rgb(30 30 45 / .07), 0 1px 3px rgb(30 30 45 / .06);
+  --shadow-card: 0 0 0 1px rgb(30 30 45 / .04), 0 2px 6px rgb(30 30 45 / .03), 0 10px 40px rgb(30 30 45 / .06);
   --shadow-float: 0 6px 22px rgb(30 25 50 / .12);
   --shadow-bar: 0 12px 36px rgb(30 25 45 / .3);
 

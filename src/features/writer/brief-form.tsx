@@ -65,7 +65,7 @@ export function BriefForm({ writer }: { writer: Writer }) {
       {/* What are you building? */}
       <div>
         <label htmlFor="product" className="text-xl font-semibold tracking-tight">What are you building?</label>
-        <div className={cn("relative mt-3 rounded-[20px] bg-muted focus-within:ring-2 focus-within:ring-ring", missing === "product" && "ring-2 ring-problem")}>
+        <div className={cn("relative mt-3 rounded-[20px] bg-muted shadow-frame focus-within:ring-2 focus-within:ring-ring", missing === "product" && "ring-2 ring-problem")}>
           <GrowingField
             id="product"
             ref={productRef}
@@ -91,7 +91,7 @@ export function BriefForm({ writer }: { writer: Writer }) {
         {missing === "product" && <Problem id="product-missing">Tell Tono what you’re building first.</Problem>}
 
         {/* Extra details as a sentence with blanks, only when asked for */}
-        <p id="context" hidden={!isContextOpen} className="mt-3 rounded-[20px] bg-muted px-5 py-4 text-[17px] leading-10 sm:text-[19px]">
+        <p id="context" hidden={!isContextOpen} className="mt-3 rounded-[20px] bg-muted shadow-frame px-5 py-4 text-[17px] leading-10 sm:text-[19px]">
           These words are for the {blank("productArea", "Which part of it?", "checkout")} on the{" "}
           {blank("screenOrFlow", "Which screen?", "payment details")} screen, and the person reading is{" "}
           {blank("whoIsUser", "Who is using it?", "a first-time customer")}
@@ -108,7 +108,7 @@ export function BriefForm({ writer }: { writer: Writer }) {
               <label
                 key={tone}
                 className={cn(
-                  "reacts flex cursor-pointer items-center gap-4 rounded-3xl bg-muted px-4 py-4 transition-colors hover:bg-[#ececf0] has-checked:shadow-[inset_0_0_0_2.5px_var(--color-foreground)] @xl:gap-5 @xl:px-5 @4xl:flex-col @4xl:items-start @4xl:gap-3 @4xl:pb-5",
+                  "reacts flex cursor-pointer items-center gap-4 rounded-3xl bg-muted shadow-frame px-4 py-4 transition-colors hover:bg-[#ececf0] has-checked:shadow-[inset_0_0_0_2.5px_var(--color-foreground)] @xl:gap-5 @xl:px-5 @4xl:flex-col @4xl:items-start @4xl:gap-3 @4xl:pb-5",
                   control,
                   chosenClass,
                 )}
@@ -148,7 +148,7 @@ export function BriefForm({ writer }: { writer: Writer }) {
           {COPY_TYPES.map((type) => (
             <label
               key={type}
-              className={cn("group inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-full bg-muted px-4 text-[15.5px] font-medium transition-colors hover:bg-[#ececf0] has-checked:bg-chosen has-checked:pl-3", control)}
+              className={cn("group inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-full bg-muted shadow-frame px-4 text-[15.5px] font-medium transition-colors hover:bg-[#ececf0] has-checked:bg-chosen has-checked:pl-3", control)}
             >
               <input type="checkbox" checked={brief.types.includes(type)} onChange={() => toggle(type)} className="sr-only" />
               <CheckIcon className="hidden size-4.5 group-has-checked:block" aria-hidden="true" />
