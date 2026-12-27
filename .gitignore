@@ -1,2 +1,4 @@
-.env.local
+.env*
 *.zip
+.vercel
+.DS_Store

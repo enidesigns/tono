@@ -31,7 +31,7 @@ if (narrowToggle && narrowPanel) {
     const isOpen = narrowPanel.classList.toggle('open');
     narrowToggle.classList.toggle('open', isOpen);
     narrowToggle.setAttribute('aria-expanded', String(isOpen));
-    narrowPanel.setAttribute('aria-hidden', String(!isOpen));
+    narrowPanel.inert = !isOpen;
     if (isOpen && inputArea) inputArea.focus();
   });
 }
@@ -45,12 +45,17 @@ textarea.addEventListener('input', () => {
   updateBtn();
 });
 
+// Marks a tone or copy type as chosen, on screen and for screen readers.
+function setSelected(el, isSelected) {
+  el.classList.toggle('selected', isSelected);
+  el.setAttribute('aria-pressed', String(isSelected));
+}
+
 /* ─── Tone Selection ────────────────────────────────────────────────────── */
 
 document.querySelectorAll('.tone-card').forEach(card => {
   card.addEventListener('click', () => {
-    document.querySelectorAll('.tone-card').forEach(c => c.classList.remove('selected'));
-    card.classList.add('selected');
+    document.querySelectorAll('.tone-card').forEach(c => setSelected(c, c === card));
     state.tone = card.dataset.tone;
     updateBtn();
   });
@@ -60,20 +65,20 @@ document.querySelectorAll('.tone-card').forEach(card => {
 
 document.querySelectorAll('.copy-type-chip').forEach(chip => {
   chip.addEventListener('click', () => {
-    chip.classList.toggle('selected');
+    setSelected(chip, !chip.classList.contains('selected'));
     updateBtn();
     updateChipsHint();
   });
 });
 
 function selectAll() {
-  document.querySelectorAll('.copy-type-chip').forEach(c => c.classList.add('selected'));
+  document.querySelectorAll('.copy-type-chip').forEach(c => setSelected(c, true));
   updateBtn();
   updateChipsHint();
 }
 
 function clearAll() {
-  document.querySelectorAll('.copy-type-chip').forEach(c => c.classList.remove('selected'));
+  document.querySelectorAll('.copy-type-chip').forEach(c => setSelected(c, false));
   updateBtn();
   updateChipsHint();
 }
@@ -164,11 +169,9 @@ async function generate() {
 /* ─── Error Rendering ───────────────────────────────────────────────────── */
 
 function getErrorMessage(err) {
-  if (err.code === 'RATE_LIMIT')   return 'Rate limit reached. Wait a moment and try again.';
-  if (err.code === 'INVALID_KEY')  return err.message;
-  if (err.code === 'PARSE_ERROR')  return err.message;
-  if (err.code === 'SERVER_ERROR') return `Server error: ${err.message}`;
-  return err.message || 'Something went wrong. Please try again.';
+  if (err.code === 'RATE_LIMIT') return 'Too many requests right now. Wait a minute, then try again.';
+  if (err.code === 'OFFLINE')    return 'You seem to be offline. Check your connection, then try again.';
+  return 'The writer did not answer. Your choices are saved, so go back and try again.';
 }
 
 function showError(err) {
@@ -213,15 +216,16 @@ function createOutputCard(type, value, delay) {
         </div>
       </div>
       <div class="output-card-actions">
-        <button class="icon-btn regen-btn" title="Regenerate this copy">
+        <button class="icon-btn regen-btn" title="Regenerate this copy" aria-label="Regenerate ${escHtml(type)}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
         </button>
-        <button class="icon-btn copy-btn" title="Copy all to clipboard">
+        <button class="icon-btn copy-btn" title="Copy all to clipboard" aria-label="Copy ${escHtml(type)}">
           <svg class="icon-copy" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="8" height="8" rx="1.5"/><path d="M2 10V3a1 1 0 011-1h7"/></svg>
           <svg class="icon-check" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><polyline points="2,7 6,11 12,3"/></svg>
         </button>
       </div>
     </div>
+    <p class="card-error" role="alert" hidden></p>
     <div class="output-copy-body" id="${id}"></div>
     <div class="output-preview-body" id="${id}-preview" hidden></div>
   `;
@@ -248,6 +252,8 @@ function createOutputCard(type, value, delay) {
 
 async function regenerateCard(btn, type, id) {
   const el = document.getElementById(id);
+  const note = btn.closest('.output-card').querySelector('.card-error');
+  note.hidden = true;
   btn.classList.add('spinning');
   btn.disabled = true;
   el.style.opacity = '0.35';
@@ -260,7 +266,12 @@ async function regenerateCard(btn, type, id) {
       const previewEl = document.getElementById(id + '-preview');
       if (previewEl) { previewEl.innerHTML = ''; renderPreview(previewEl, type, value); }
     }
-  } catch {}
+  } catch (err) {
+    note.textContent = err.code === 'RATE_LIMIT' || err.code === 'OFFLINE'
+      ? getErrorMessage(err)
+      : 'Could not rewrite this one. Your current copy is still here. Try again.';
+    note.hidden = false;
+  }
 
   btn.classList.remove('spinning');
   btn.disabled = false;

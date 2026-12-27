@@ -1,6 +1,6 @@
 /**
  * Tono local dev server
- * Serves static files + runs /api/proxy with GROQ_API_KEY from .env.local
+ * Serves static files + runs /api/generate with GROQ_API_KEY from .env.local
  * Usage: node dev.js
  * Requires Node 18+
  */
@@ -39,33 +39,15 @@ const MIME = {
 // ── Server ───────────────────────────────────────────────────────────────────
 const server = http.createServer(async (req, res) => {
 
-  // POST /api/proxy → forward to Groq
-  if (req.method === 'POST' && req.url === '/api/proxy') {
-    const apiKey = process.env.GROQ_API_KEY;
-    if (!apiKey) {
-      res.writeHead(500, { 'Content-Type': 'application/json' });
-      return res.end(JSON.stringify({ error: 'GROQ_API_KEY missing in .env.local' }));
-    }
-
+  // POST /api/generate → the same code that runs online
+  if (req.url === '/api/generate') {
     let body = '';
     req.on('data', chunk => body += chunk);
-    req.on('end', async () => {
-      try {
-        const upstream = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${apiKey}`,
-          },
-          body,
-        });
-        const data = await upstream.json();
-        res.writeHead(upstream.status, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify(data));
-      } catch (err) {
-        res.writeHead(502, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ error: 'Proxy error', message: err.message }));
-      }
+    req.on('end', () => {
+      req.body = body;
+      res.status = code => { res.statusCode = code; return res; };
+      res.json = data => { res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(data)); };
+      require('./api/generate')(req, res);
     });
     return;
   }

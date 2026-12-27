@@ -24,7 +24,7 @@
 
     <!-- Product description -->
     <div class="product-section">
-      <div class="section-label">Your product</div>
+      <label class="section-label" for="productDesc">Your product</label>
       <div class="product-input-wrap">
         <textarea
           class="product-input"
@@ -43,7 +43,7 @@
         <svg viewBox="0 0 10 10"><path d="M5 1v8M1 5h8"/></svg>
         Add context
       </button>
-      <div class="narrow-panel" id="narrowPanel" aria-hidden="true">
+      <div class="narrow-panel" id="narrowPanel" inert>
         <div class="narrow-card">
           <div class="narrow-field">
             <label class="narrow-label" for="productArea">Product area</label>
@@ -63,88 +63,88 @@
 
     <!-- Tone selection -->
     <div class="tone-section">
-      <div class="section-label">Choose a tone</div>
-      <div class="tone-grid" id="toneGrid">
+      <div class="section-label" id="toneLabel">Choose a tone</div>
+      <div class="tone-grid" id="toneGrid" role="group" aria-labelledby="toneLabel">
 
-        <div class="tone-card" data-tone="warm">
+        <button type="button" aria-pressed="false" class="tone-card" data-tone="warm">
           <span class="tone-badge badge-warm">warm</span>
-          <div class="tone-name">
+          <span class="tone-name">
             <span class="tone-dot"></span>Warm
-          </div>
-          <div class="tone-sample">"Uh oh, your file didn't make it through. Give it another try?"</div>
-        </div>
+          </span>
+          <span class="tone-sample">"We couldn't upload your file. Want to give it another go?"</span>
+        </button>
 
-        <div class="tone-card" data-tone="professional">
+        <button type="button" aria-pressed="false" class="tone-card" data-tone="professional">
           <span class="tone-badge badge-professional">professional</span>
-          <div class="tone-name">
+          <span class="tone-name">
             <span class="tone-dot"></span>Professional
-          </div>
-          <div class="tone-sample">"File upload failed. Please check the file and try again."</div>
-        </div>
+          </span>
+          <span class="tone-sample">"Your file could not be uploaded. Please try again."</span>
+        </button>
 
-        <div class="tone-card" data-tone="direct">
+        <button type="button" aria-pressed="false" class="tone-card" data-tone="direct">
           <span class="tone-badge badge-direct">direct</span>
-          <div class="tone-name">
+          <span class="tone-name">
             <span class="tone-dot"></span>Direct
-          </div>
-          <div class="tone-sample">"Upload failed. Retry."</div>
-        </div>
+          </span>
+          <span class="tone-sample">"Not uploaded. Try again."</span>
+        </button>
 
-        <div class="tone-card" data-tone="detailed">
+        <button type="button" aria-pressed="false" class="tone-card" data-tone="detailed">
           <span class="tone-badge badge-detailed">detailed</span>
-          <div class="tone-name">
+          <span class="tone-name">
             <span class="tone-dot"></span>Detailed
-          </div>
-          <div class="tone-sample">"Your file couldn't be uploaded; it may exceed the size limit or be an unsupported format. Check the file and try again."</div>
-        </div>
+          </span>
+          <span class="tone-sample">"Your file was not uploaded because it is over 10 MB. Your other files are safe. Choose a smaller one, then try again."</span>
+        </button>
 
       </div>
     </div>
 
     <!-- Copy type chips -->
     <div class="copy-types-section">
-      <div class="section-label">What do you need copy for?</div>
+      <div class="section-label" id="typesLabel">What do you need copy for?</div>
       <div class="select-all-row">
         <button class="mini-btn" onclick="selectAll()">Select all</button>
         <button class="mini-btn mini-btn-secondary" onclick="clearAll()">Clear all</button>
       </div>
-      <div class="copy-types-grid">
-        <div class="copy-type-chip" data-type="Error messages">
-          <div class="chip-check"><svg viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2"/></svg></div>
+      <div class="copy-types-grid" role="group" aria-labelledby="typesLabel">
+        <button type="button" aria-pressed="false" class="copy-type-chip" data-type="Error messages">
+          <span class="chip-check"><svg viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2"/></svg></span>
           Error messages
-        </div>
-        <div class="copy-type-chip" data-type="Warning messages">
-          <div class="chip-check"><svg viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2"/></svg></div>
+        </button>
+        <button type="button" aria-pressed="false" class="copy-type-chip" data-type="Warning messages">
+          <span class="chip-check"><svg viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2"/></svg></span>
           Warning messages
-        </div>
-        <div class="copy-type-chip" data-type="Empty states">
-          <div class="chip-check"><svg viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2"/></svg></div>
+        </button>
+        <button type="button" aria-pressed="false" class="copy-type-chip" data-type="Empty states">
+          <span class="chip-check"><svg viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2"/></svg></span>
           Empty states
-        </div>
-        <div class="copy-type-chip" data-type="Success states">
-          <div class="chip-check"><svg viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2"/></svg></div>
+        </button>
+        <button type="button" aria-pressed="false" class="copy-type-chip" data-type="Success states">
+          <span class="chip-check"><svg viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2"/></svg></span>
           Success states
-        </div>
-        <div class="copy-type-chip" data-type="Button labels">
-          <div class="chip-check"><svg viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2"/></svg></div>
+        </button>
+        <button type="button" aria-pressed="false" class="copy-type-chip" data-type="Button labels">
+          <span class="chip-check"><svg viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2"/></svg></span>
           Button labels
-        </div>
-        <div class="copy-type-chip" data-type="Modal copy">
-          <div class="chip-check"><svg viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2"/></svg></div>
+        </button>
+        <button type="button" aria-pressed="false" class="copy-type-chip" data-type="Modal copy">
+          <span class="chip-check"><svg viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2"/></svg></span>
           Modal copy
-        </div>
-        <div class="copy-type-chip" data-type="Toast notifications">
-          <div class="chip-check"><svg viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2"/></svg></div>
+        </button>
+        <button type="button" aria-pressed="false" class="copy-type-chip" data-type="Toast notifications">
+          <span class="chip-check"><svg viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2"/></svg></span>
           Toast notifications
-        </div>
-        <div class="copy-type-chip" data-type="Onboarding tooltips">
-          <div class="chip-check"><svg viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2"/></svg></div>
+        </button>
+        <button type="button" aria-pressed="false" class="copy-type-chip" data-type="Onboarding tooltips">
+          <span class="chip-check"><svg viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2"/></svg></span>
           Onboarding tooltips
-        </div>
-        <div class="copy-type-chip" data-type="404 / offline">
-          <div class="chip-check"><svg viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2"/></svg></div>
+        </button>
+        <button type="button" aria-pressed="false" class="copy-type-chip" data-type="404 / offline">
+          <span class="chip-check"><svg viewBox="0 0 8 8"><polyline points="1,4 3,6 7,2"/></svg></span>
           404 / offline
-        </div>
+        </button>
       </div>
       <p class="chips-empty-hint" id="chipsHint">Select at least one copy type to continue.</p>
     </div>
@@ -176,7 +176,7 @@
       <div class="loading-title">
         Writing your copy<span class="loading-dots"><span>.</span><span>.</span><span>.</span></span>
       </div>
-      <div class="loading-sub" id="loadingSub">Tuning the tone</div>
+      <div class="loading-sub" id="loadingSub" aria-live="polite">Tuning the tone</div>
     </div>
   </div>
 
@@ -191,7 +191,7 @@
       <button class="back-btn" onclick="goBack()">← Start over</button>
     </div>
 
-    <div class="error-card" id="errorCard"></div>
+    <div class="error-card" id="errorCard" role="alert"></div>
 
     <div class="output-grid" id="outputGrid"></div>
 

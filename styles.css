@@ -34,6 +34,14 @@
   --transition-med:  0.18s ease;
 }
 
+/* Hidden always wins, even over a rule that sets display. */
+[hidden] { display: none !important; }
+
+button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
 /* ─── Base ──────────────────────────────────────────────────────────────── */
 
 body {
@@ -90,6 +98,7 @@ body {
 /* ─── Section Labels ────────────────────────────────────────────────────── */
 
 .section-label {
+  display: block;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -260,6 +269,14 @@ body {
 }
 
 .tone-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  text-align: left;
+  vertical-align: top;
+  font-family: var(--font);
+  letter-spacing: inherit;
   background: var(--card);
   border: 1.5px solid var(--border);
   border-radius: var(--radius-card);
@@ -304,6 +321,7 @@ body {
 }
 
 .tone-sample {
+  display: block;
   font-size: 12px;
   color: var(--subtext);
   line-height: 1.6;
@@ -875,6 +893,18 @@ body {
 
 .copy-row-btn:hover svg {
   stroke: var(--text);
+}
+
+/* ─── Card Error ──────────────────────────────────────────────────────── */
+
+.card-error {
+  background: var(--error-bg);
+  color: var(--error-text);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 /* ─── Preview Body ──────────────────────────────────────────────────────── */
