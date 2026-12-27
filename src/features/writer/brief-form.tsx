@@ -4,6 +4,7 @@ import ArrowIcon from "~icons/lucide/arrow-right";
 import CheckIcon from "~icons/lucide/check";
 import PlusIcon from "~icons/lucide/plus";
 import { Character } from "@/components/stickers/characters";
+import { Blank } from "@/components/ui/blank";
 import { Button } from "@/components/ui/button";
 import { GrowingField } from "@/components/ui/growing-field";
 import { cn } from "@/lib/utils";
@@ -13,12 +14,6 @@ import { TONE_DETAILS, TONES } from "./tones";
 import type { Writer } from "./use-writer";
 
 const LONGEST = 200;
-
-const CONTEXT_FIELDS: { key: keyof Brief["context"]; label: string; example: string }[] = [
-  { key: "productArea", label: "Which part of it?", example: "Checkout, or the admin area" },
-  { key: "screenOrFlow", label: "Which screen?", example: "Payment details" },
-  { key: "whoIsUser", label: "Who is using it?", example: "A first-time customer" },
-];
 
 const control = "has-focus-visible:ring-3 has-focus-visible:ring-ring has-focus-visible:ring-offset-2";
 
@@ -50,6 +45,10 @@ export function BriefForm({ writer }: { writer: Writer }) {
     setMissing(null);
     // Kept in the order shown on the page, so results come back in that order too.
     change({ types: COPY_TYPES.filter((each) => (each === type) !== brief.types.includes(each)) });
+  }
+
+  function blank(key: keyof Brief["context"], label: string, example: string) {
+    return <Blank label={label} example={example} longest={100} value={brief.context[key]} onChange={(text) => change({ context: { ...brief.context, [key]: text } })} />;
   }
 
   const hasAll = brief.types.length === COPY_TYPES.length;
@@ -88,27 +87,15 @@ export function BriefForm({ writer }: { writer: Writer }) {
             </Button>
             <span aria-hidden="true">{brief.product.length}/{LONGEST}</span>
           </div>
-
-          {/* Extra details, only when asked for */}
-          <div id="context" hidden={!isContextOpen}>
-            {CONTEXT_FIELDS.map(({ key, label, example }) => (
-              <label key={key} className="grid cursor-text gap-x-4 gap-y-0.5 border-t border-[#e1e1e7] px-5 py-3.5 transition-colors last:rounded-b-[20px] focus-within:bg-[#ebebef] @xl:grid-cols-[9.5rem_1fr]">
-                <span className="text-[15px] leading-6 font-medium">{label}</span>
-                <GrowingField
-                  value={brief.context[key]}
-                  // These are short answers, so a new line becomes a space.
-                  onChange={(event) => change({ context: { ...brief.context, [key]: event.target.value.replace(/\n/g, " ") } })}
-                  onKeyDown={(event) => event.key === "Enter" && event.preventDefault()}
-                  maxLength={100}
-                  placeholder={example}
-                  autoComplete="off"
-                  className="text-base leading-6"
-                />
-              </label>
-            ))}
-          </div>
         </div>
         {missing === "product" && <Problem id="product-missing">Tell Tono what you’re building first.</Problem>}
+
+        {/* Extra details as a sentence with blanks, only when asked for */}
+        <p id="context" hidden={!isContextOpen} className="mt-3 rounded-[20px] bg-muted px-5 py-4 text-[17px] leading-10 sm:text-[19px]">
+          These words are for the {blank("productArea", "Which part of it?", "checkout")} on the{" "}
+          {blank("screenOrFlow", "Which screen?", "payment details")} screen, and the person reading is{" "}
+          {blank("whoIsUser", "Who is using it?", "a first-time customer")}
+        </p>
       </div>
 
       {/* Choose a tone */}
