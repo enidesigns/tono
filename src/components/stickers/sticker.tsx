@@ -16,11 +16,13 @@ interface StickerProps extends Place {
 
 export function Sticker({ x, y, turn = 0, size = 1, cut, children }: StickerProps) {
   return (
-    <g transform={`translate(${x} ${y}) rotate(${turn}) scale(${size})`}>
-      <g filter="url(#sticker-shadow)">
-        <g className="sticker-edge">{cut}</g>
+    <g transform={`translate(${x} ${y}) rotate(${turn}) scale(${size})`} className="sticker reacts">
+      <g className={turn > 0 ? "sticker-body [--tilt:-6deg]" : "sticker-body [--tilt:6deg]"}>
+        <g filter="url(#sticker-shadow)">
+          <g className="sticker-edge">{cut}</g>
+        </g>
+        {children}
       </g>
-      {children}
     </g>
   );
 }

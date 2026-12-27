@@ -35,6 +35,15 @@
 .sticker-edge * { fill: #fff; stroke: #fff; stroke-width: 16px; stroke-linejoin: round; stroke-linecap: round; }
 .sticker-edge .sticker-edge-wide * { stroke-width: 34px; }
 
+/* Under the pointer a sticker lifts and tilts a little, and a character blinks. */
+.sticker { pointer-events: auto; }
+.sticker-body { transition: transform .28s cubic-bezier(.2, .7, .2, 1); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .reacts:hover .sticker-body { transform: rotate(var(--tilt)) scale(1.06); }
+  .reacts:hover .eye { animation: blink .32s ease-in-out .12s; }
+}
+@keyframes blink { 50% { transform: scaleY(.08); } }
+
 /* A character gives a small nod when its tone is speaking. */
 .nod { transform-box: fill-box; transform-origin: 50% 80%; }
 .nod[data-speaking="true"] { animation: nod .6s cubic-bezier(.3, .7, .3, 1); }

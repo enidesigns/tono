@@ -19,8 +19,10 @@ function Eyes({ gap, y, size = 1, isFlat = false }: EyesProps) {
     <>
       {[-1, 1].map((side) => (
         <g key={side} transform={`translate(${side * gap} ${y - side * 2}) rotate(${side * -6}) scale(${size})`}>
-          <ellipse rx="17" ry="20" fill="#fff" />
-          <ellipse cx="5" cy="-8" rx="11.5" ry="10" fill={INK.black} />
+          <g className="eye">
+            <ellipse rx="17" ry="20" fill="#fff" />
+            <ellipse cx="5" cy="-8" rx="11.5" ry="10" fill={INK.black} />
+          </g>
         </g>
       ))}
       {isFlat ? (

@@ -23,7 +23,7 @@ export function ResultsPage({ result, onRewrite }: { result: Result; onRewrite: 
     <div className="relative overflow-x-clip pb-32">
       <SideStickers scene="results" />
       <Header>
-        <Button variant="white" onClick={() => goTo("/write")}><BackIcon /> Start over</Button>
+        <Button variant="white" onClick={() => goTo("/")}><BackIcon /> Start over</Button>
       </Header>
       <main className="relative mx-auto max-w-250 px-4 sm:px-6 lg:px-0">
         {/* Who wrote it, and for what */}

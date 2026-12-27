@@ -5,6 +5,7 @@ import CheckIcon from "~icons/lucide/check";
 import PlusIcon from "~icons/lucide/plus";
 import { Character } from "@/components/stickers/characters";
 import { Button } from "@/components/ui/button";
+import { GrowingField } from "@/components/ui/growing-field";
 import { cn } from "@/lib/utils";
 import type { Brief } from "./ask-tono";
 import { COPY_TYPES, type CopyType } from "./copy-types";
@@ -20,7 +21,6 @@ const CONTEXT_FIELDS: { key: keyof Brief["context"]; label: string; example: str
 ];
 
 const control = "has-focus-visible:ring-3 has-focus-visible:ring-ring has-focus-visible:ring-offset-2";
-const field = "w-full rounded-2xl bg-muted outline-none placeholder:text-[#716d7a] focus-visible:ring-2 focus-visible:ring-ring";
 
 export function BriefForm({ writer }: { writer: Writer }) {
   const { brief, change, write, problem } = writer;
@@ -67,7 +67,7 @@ export function BriefForm({ writer }: { writer: Writer }) {
       <div>
         <label htmlFor="product" className="text-xl font-semibold tracking-tight">What are you building?</label>
         <div className={cn("relative mt-3 rounded-[20px] bg-muted focus-within:ring-2 focus-within:ring-ring", missing === "product" && "ring-2 ring-problem")}>
-          <textarea
+          <GrowingField
             id="product"
             ref={productRef}
             value={brief.product}
@@ -76,11 +76,10 @@ export function BriefForm({ writer }: { writer: Writer }) {
               change({ product: event.target.value });
             }}
             maxLength={LONGEST}
-            rows={2}
             placeholder="A photo album app for families"
             aria-invalid={missing === "product"}
             aria-describedby={missing === "product" ? "product-missing" : undefined}
-            className="block w-full resize-none bg-transparent px-5 pt-4 text-[19px] leading-snug outline-none placeholder:text-[#716d7a]"
+            className="min-h-18 px-5 pt-4 pb-2 text-[19px] leading-snug"
           />
           <div className="flex items-center justify-between px-5 pb-3 text-[15px] text-muted-foreground">
             <Button variant="text" size="text" aria-expanded={isContextOpen} aria-controls="context" onClick={() => setIsContextOpen(!isContextOpen)}>
@@ -89,27 +88,27 @@ export function BriefForm({ writer }: { writer: Writer }) {
             </Button>
             <span aria-hidden="true">{brief.product.length}/{LONGEST}</span>
           </div>
-        </div>
-        {missing === "product" && <Problem id="product-missing">Tell Tono what you’re building first.</Problem>}
 
-        {/* Extra details, only when asked for */}
-        <div id="context" hidden={!isContextOpen} className="mt-3">
-          <div className="grid gap-3 @2xl:grid-cols-3">
+          {/* Extra details, only when asked for */}
+          <div id="context" hidden={!isContextOpen}>
             {CONTEXT_FIELDS.map(({ key, label, example }) => (
-              <label key={key} className="block text-[15px] font-medium">
-                {label}
-                <input
+              <label key={key} className="grid cursor-text gap-x-4 gap-y-0.5 border-t border-[#e1e1e7] px-5 py-3.5 transition-colors last:rounded-b-[20px] focus-within:bg-[#ebebef] @xl:grid-cols-[9.5rem_1fr]">
+                <span className="text-[15px] leading-6 font-medium">{label}</span>
+                <GrowingField
                   value={brief.context[key]}
-                  onChange={(event) => change({ context: { ...brief.context, [key]: event.target.value } })}
+                  // These are short answers, so a new line becomes a space.
+                  onChange={(event) => change({ context: { ...brief.context, [key]: event.target.value.replace(/\n/g, " ") } })}
+                  onKeyDown={(event) => event.key === "Enter" && event.preventDefault()}
                   maxLength={100}
                   placeholder={example}
                   autoComplete="off"
-                  className={cn(field, "mt-1.5 h-12 px-4 text-base font-normal")}
+                  className="text-base leading-6"
                 />
               </label>
             ))}
           </div>
         </div>
+        {missing === "product" && <Problem id="product-missing">Tell Tono what you’re building first.</Problem>}
       </div>
 
       {/* Choose a tone */}
@@ -122,7 +121,7 @@ export function BriefForm({ writer }: { writer: Writer }) {
               <label
                 key={tone}
                 className={cn(
-                  "flex cursor-pointer items-center gap-4 rounded-3xl bg-muted px-4 py-4 transition-colors hover:bg-[#ececf0] has-checked:shadow-[inset_0_0_0_2.5px_var(--color-foreground)] @xl:gap-5 @xl:px-5 @4xl:flex-col @4xl:items-start @4xl:gap-3 @4xl:pb-5",
+                  "reacts flex cursor-pointer items-center gap-4 rounded-3xl bg-muted px-4 py-4 transition-colors hover:bg-[#ececf0] has-checked:shadow-[inset_0_0_0_2.5px_var(--color-foreground)] @xl:gap-5 @xl:px-5 @4xl:flex-col @4xl:items-start @4xl:gap-3 @4xl:pb-5",
                   control,
                   chosenClass,
                 )}

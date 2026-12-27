@@ -55,7 +55,7 @@ export function SideGroups(speakingProps: SpeakingProps) {
       <svg viewBox="0 0 450 560" className={`${side} right-0`}>
         <Speaker tone="warm" x={130} y={196} turn={-8} size={0.98} {...speakingProps} />
         <Speaker tone="direct" x={318} y={140} turn={8} {...speakingProps} />
-        <g className="pointer-events-none"><OneVoiceSticker x={176} y={54} turn={9} size={0.86} /></g>
+        <OneVoiceSticker x={176} y={54} turn={9} size={0.86} />
         <Speaker tone="professional" x={286} y={378} turn={6} {...speakingProps} />
         <YoureInSticker x={128} y={424} turn={-9} size={0.92} />
         <NotFoundSticker x={378} y={268} turn={10} size={0.78} />

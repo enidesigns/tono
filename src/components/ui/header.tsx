@@ -15,7 +15,7 @@ export function Header({ children }: { children?: ReactNode }) {
           goTo("/");
         }}
       >
-        tono
+        tono<span className="text-accent">.</span>
       </a>
       {children}
     </header>
