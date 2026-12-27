@@ -1,6 +1,7 @@
 // Chooses the page to show.
 import { useEffect } from "react";
 import { StickerShadow } from "@/components/stickers/sticker";
+import { SafetyNet } from "@/components/ui/safety-net";
 import { useWatchingEyes } from "@/components/stickers/watching-eyes";
 import { WelcomePage } from "@/features/welcome/welcome-page";
 import { ResultsPage } from "@/features/writer/results-page";
@@ -24,7 +25,9 @@ export function App() {
   return (
     <>
       <StickerShadow />
-      <Page path={path} writer={writer} />
+      <SafetyNet>
+        <Page path={path} writer={writer} />
+      </SafetyNet>
     </>
   );
 }

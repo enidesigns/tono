@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import { goTo, usePath } from "@/lib/use-path";
 import { useSavedState } from "@/lib/use-saved-state";
 import { askTono, type Brief } from "./ask-tono";
-import type { Copy, CopyType } from "./copy-types";
+import { COPY_TYPES, type Copy, type CopyType } from "./copy-types";
+import { TONES } from "./tones";
 
 export interface Result {
   brief: Brief;
@@ -27,10 +28,24 @@ const FIRST_BRIEF: Brief = {
   context: { productArea: "", screenOrFlow: "", whoIsUser: "" },
 };
 
+function isBrief(saved: Brief): boolean {
+  return (
+    typeof saved?.product === "string" &&
+    TONES.includes(saved.tone) &&
+    Array.isArray(saved.types) &&
+    saved.types.every((type) => COPY_TYPES.includes(type)) &&
+    (["productArea", "screenOrFlow", "whoIsUser"] as const).every((key) => typeof saved.context?.[key] === "string")
+  );
+}
+
+function isResult(saved: Result | null): boolean {
+  return saved === null || (isBrief(saved.brief) && typeof saved.copy === "object" && saved.copy !== null);
+}
+
 export function useWriter(): Writer {
   const path = usePath();
-  const [brief, setBrief] = useSavedState("tono-brief", FIRST_BRIEF);
-  const [result, setResult] = useSavedState<Result | null>("tono-result", null);
+  const [brief, setBrief] = useSavedState("tono-brief", FIRST_BRIEF, isBrief);
+  const [result, setResult] = useSavedState<Result | null>("tono-result", null, isResult);
   const [isWriting, setIsWriting] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   // The request in progress, so leaving the page can cancel it.

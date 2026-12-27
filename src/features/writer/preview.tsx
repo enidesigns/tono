@@ -91,7 +91,7 @@ const DRAWINGS: Drawings = {
 /** One kind of copy on its coloured backdrop. The words are also listed beside it, so screen readers skip this. */
 export function Preview<Type extends CopyType>({ type, copy }: { type: Type; copy: Copy }) {
   return (
-    <div aria-hidden="true" className={cn("grid min-h-70 place-items-center rounded-3xl px-4 py-8 sm:px-7", BACKDROPS[type])}>
+    <div aria-hidden="true" className={cn("grid min-h-70 min-w-0 grid-cols-[minmax(0,1fr)] place-items-center wrap-anywhere rounded-3xl px-4 py-8 sm:px-7", BACKDROPS[type])}>
       {DRAWINGS[type](copy[type] as CopyShapes[Type])}
     </div>
   );

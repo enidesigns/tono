@@ -31,7 +31,7 @@ export function ResultsPage({ result, onRewrite }: { result: Result; onRewrite: 
           <Character tone={brief.tone} className="h-20 w-auto shrink-0 sm:h-26" />
           <div className="min-w-0">
             <PageTitle className="text-[30px]">Here are your words</PageTitle>
-            <p className="mt-1 line-clamp-2 text-[17px] leading-snug break-words text-muted-foreground">{TONE_DETAILS[brief.tone].name}, for {product}</p>
+            <p className="mt-1 line-clamp-2 text-[17px] leading-snug wrap-anywhere text-muted-foreground">{TONE_DETAILS[brief.tone].name}, for {product}</p>
           </div>
         </div>
         <div className="grid gap-4">
@@ -43,7 +43,7 @@ export function ResultsPage({ result, onRewrite }: { result: Result; onRewrite: 
 
       {/* Take everything away */}
       <div className="fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] z-10 flex justify-center">
-        <div role="group" aria-label="Take all the words" className="flex gap-1.5 rounded-full bg-foreground p-2 shadow-bar">
+        <div role="group" aria-label="Take all the words" className="flex gap-1.5 rounded-full bg-foreground p-2 shadow-bar max-[359px]:[&_svg]:hidden">
           <CopyButton variant="white" text={everything} label="Copy all" className="px-4 focus-visible:ring-white">Copy all</CopyButton>
           <Button variant="dim" className="px-4" onClick={() => download("tono-words.txt", everything, "text/plain")}><DownloadIcon /> Text file</Button>
           <Button variant="dim" className="px-4" onClick={() => download("tono-words.json", asJson(brief, copy), "application/json")}><DownloadIcon /> JSON</Button>

@@ -33,7 +33,7 @@ export function ResultCard({ order, type, copy, onRewrite }: ResultCardProps) {
 
   return (
     <section aria-label={type} aria-busy={isRewriting} style={{ animationDelay: `${Math.min(order, 5) * 80}ms` }} className="arrive grid gap-2 rounded-4xl bg-white p-3 shadow-card md:grid-cols-2">
-      <div className="px-3 pt-3 pb-2 sm:px-5">
+      <div className="min-w-0 px-3 pt-3 pb-2 sm:px-5">
         {/* Name, write again, copy */}
         <header className="mb-3 flex items-center gap-2">
           <h2 className="flex-1 text-[21px] font-semibold tracking-tight">{type}</h2>
@@ -48,7 +48,7 @@ export function ResultCard({ order, type, copy, onRewrite }: ResultCardProps) {
         <dl className={cn("transition-opacity", isRewriting && "opacity-40")}>
           {lines.map(({ label, text }) => (
             <div key={label} className="group/line flex items-start gap-2 py-2">
-              <div key={text} className="fade-in flex-1">
+              <div key={text} className="fade-in min-w-0 flex-1 wrap-anywhere">
                 <dt className="text-sm text-muted-foreground">{label}</dt>
                 <dd className="text-[17px] leading-snug font-medium">{text}</dd>
               </div>
@@ -63,7 +63,7 @@ export function ResultCard({ order, type, copy, onRewrite }: ResultCardProps) {
           ))}
         </dl>
       </div>
-      <div className={cn("grid transition-opacity", isRewriting && "opacity-40")}>
+      <div className={cn("grid min-w-0 transition-opacity", isRewriting && "opacity-40")}>
         <Preview type={type} copy={copy} />
       </div>
     </section>
