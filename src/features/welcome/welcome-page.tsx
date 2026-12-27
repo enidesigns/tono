@@ -7,7 +7,7 @@ import type { Writer } from "@/features/writer/use-writer";
 import { goTo } from "@/lib/use-path";
 import { cn } from "@/lib/utils";
 import { LINES, useSpeaking } from "./speaking";
-import { SideGroups, TopGroup } from "./welcome-stickers";
+import { FrameCharacters, SideGroups, TopGroup } from "./welcome-stickers";
 
 export function WelcomePage({ writer }: { writer: Writer }) {
   const { tone, isOpening, pick } = useSpeaking();
@@ -44,7 +44,10 @@ export function WelcomePage({ writer }: { writer: Writer }) {
 
       {/* The real tool */}
       <main className="relative mx-auto max-w-250 px-4 sm:px-6 lg:px-0">
-        <BriefForm writer={writer} />
+        <div className="relative max-[1180px]:mt-10">
+          <FrameCharacters speaking={tone} onPick={pick} />
+          <BriefForm writer={writer} />
+        </div>
       </main>
     </div>
   );

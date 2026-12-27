@@ -48,20 +48,6 @@
 }
 @keyframes blink { 50% { transform: scaleY(.08); } }
 
-/* Stickers behind the glass also slide out a little. */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .peeking .reacts:hover .sticker-body { transform: translateX(var(--out, 0px)) rotate(var(--tilt)) scale(1.03); }
-}
-
-/* Soft colour that shows through the glass, taken from the stickers. */
-.glass-colour {
-  background:
-    radial-gradient(38% 34% at 0% 62%, rgb(255 179 217 / .55), transparent),
-    radial-gradient(42% 30% at 22% 100%, rgb(217 242 126 / .6), transparent),
-    radial-gradient(44% 34% at 72% 100%, rgb(140 200 255 / .5), transparent),
-    radial-gradient(34% 40% at 100% 58%, rgb(199 181 255 / .5), transparent);
-}
-
 /* Eyes that follow the mouse. */
 .pupil { transition: transform .16s ease-out; }
 

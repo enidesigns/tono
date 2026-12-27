@@ -35,17 +35,6 @@ export function NothingYetSticker(place: Place) {
   );
 }
 
-export function OopsSticker(place: Place) {
-  return (
-    <Sticker {...place} cut={<path d={SHAPES.scallop14} />}>
-      <path d={SHAPES.scallop14} fill={INK.pink} />
-      <text {...centred} y="8" fontSize="38" className="font-poster" fill="#fff">OOPS</text>
-      <text {...centred} x="4" y="35" fontSize="29" className="font-script" fill={INK.yellow}>sorry!</text>
-      <path d="M-44-6L44-12" stroke={INK.yellow} strokeWidth="5" strokeLinecap="round" />
-    </Sticker>
-  );
-}
-
 export function UndoSticker(place: Place) {
   // The same two words are drawn three times: white edge, blue backing, then the letters.
   const words = (first?: string, second?: string) => (
@@ -62,28 +51,6 @@ export function UndoSticker(place: Place) {
   );
 }
 
-export function OneVoiceSticker(place: Place) {
-  return (
-    <Sticker {...place} cut={<path d={SHAPES.rainbow} />}>
-      <path d={SHAPES.rainbow} fill={INK.orange} />
-      <g transform="translate(0 40)">
-        <ArchedText radius={87} size={19} fill={INK.yellow}>one voice everywhere</ArchedText>
-      </g>
-    </Sticker>
-  );
-}
-
-export function YoureInSticker(place: Place) {
-  return (
-    <Sticker {...place} cut={<ellipse rx="100" ry="50" />}>
-      <ellipse rx="100" ry="50" fill={INK.green} />
-      <ellipse rx="89" ry="39" fill="none" stroke={INK.lime} strokeWidth="2" />
-      <text {...centred} y="6" fontSize="35" className="font-chunky" fill={INK.orange}>you’re in</text>
-      <text {...centred} x="6" y="28" fontSize="24" className="font-script" fill={INK.yellow}>welcome!</text>
-    </Sticker>
-  );
-}
-
 export function NotFoundSticker(place: Place) {
   return (
     <Sticker {...place} cut={<path d={SHAPES.scallop16} />}>
@@ -95,7 +62,7 @@ export function NotFoundSticker(place: Place) {
 }
 
 /** A plain shape in one colour. */
-export function ShapeSticker({ shape, fill, ...place }: { shape: "heart" | "cursor" | "smallAsterisk"; fill: string } & Place) {
+export function ShapeSticker({ shape, fill, ...place }: { shape: "heart"; fill: string } & Place) {
   return (
     <Sticker {...place} cut={<path d={SHAPES[shape]} />}>
       <path d={SHAPES[shape]} fill={fill} />

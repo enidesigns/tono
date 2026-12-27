@@ -1,6 +1,7 @@
 // The page with the tool on it, and the short wait while Tono writes.
 import BackIcon from "~icons/lucide/arrow-left";
 import { Character } from "@/components/stickers/characters";
+import { CornerCharacters } from "@/components/stickers/corner-characters";
 import { Button } from "@/components/ui/button";
 import { Header } from "@/components/ui/header";
 import { PageTitle } from "@/components/ui/page-title";
@@ -17,7 +18,10 @@ export function WritePage({ writer }: { writer: Writer }) {
       </Header>
       <main className="relative mx-auto max-w-215 px-4 sm:px-6 lg:px-0">
         <PageTitle className="mb-6 text-center sm:-mt-3">What should we write?</PageTitle>
-        <BriefForm writer={writer} />
+        <div className="relative mt-26 md:mt-10">
+          <CornerCharacters />
+          <BriefForm writer={writer} />
+        </div>
       </main>
     </div>
   );

@@ -1,11 +1,10 @@
 // The stickers on the welcome page. Press a character to hear the message in its tone.
 import type { KeyboardEvent, ReactNode } from "react";
 import { CharacterSticker } from "@/components/stickers/characters";
+import { CornerCharacters } from "@/components/stickers/corner-characters";
 import { INK } from "@/components/stickers/shapes";
 import type { Place } from "@/components/stickers/sticker";
-import {
-  AllSavedSticker, NotFoundSticker, NothingYetSticker, OneVoiceSticker, OopsSticker, ShapeSticker, Spark, TryAgainSticker, UndoSticker, YoureInSticker,
-} from "@/components/stickers/word-stickers";
+import { NotFoundSticker, NothingYetSticker, Spark, TryAgainSticker } from "@/components/stickers/word-stickers";
 import { TONE_DETAILS, type Tone } from "@/features/writer/tones";
 
 interface SpeakingProps {
@@ -35,35 +34,22 @@ function Speaker({ tone, speaking, onPick, ...place }: { tone: Tone } & Speaking
   );
 }
 
-/** One group on each side of the message, for laptops and larger. */
+/** One group on each side of the message, for laptops and larger. The other two characters stand behind the frame. */
 export function SideGroups(speakingProps: SpeakingProps) {
   const side = "stick-on absolute top-19 hidden w-[min(450px,calc((100vw-500px)/2))] overflow-visible select-none lg:block";
   return (
     <>
-      <svg viewBox="0 0 450 560" className={`${side} left-0`}>
-        <AllSavedSticker x={108} y={72} turn={-12} size={0.9} />
-        <TryAgainSticker x={290} y={78} turn={-7} size={0.95} />
-        <Speaker tone="detailed" x={170} y={262} turn={8} size={1.18} {...speakingProps} />
-        <ShapeSticker shape="smallAsterisk" fill={INK.green} x={364} y={214} turn={14} size={0.8} />
-        <NothingYetSticker x={330} y={352} turn={-8} size={0.92} />
-        <OopsSticker x={86} y={430} turn={-12} size={0.95} />
-        <UndoSticker x={236} y={474} turn={-5} size={0.95} />
-        <ShapeSticker shape="heart" fill={INK.pink} x={392} y={456} turn={12} size={0.72} />
-        <Spark x={30} y={166} size={0.7} />
-        <Spark x={388} y={130} size={0.62} fill={INK.yellow} />
+      <svg viewBox="0 0 450 350" className={`${side} left-0`}>
+        <TryAgainSticker x={236} y={96} turn={-8} />
+        <NothingYetSticker x={150} y={262} turn={-9} />
+        <Spark x={70} y={120} size={0.7} />
+        <Spark x={350} y={250} size={0.62} fill={INK.yellow} />
       </svg>
-      <svg viewBox="0 0 450 560" className={`${side} right-0`}>
-        <Speaker tone="warm" x={130} y={196} turn={-8} size={0.98} {...speakingProps} />
+      <svg viewBox="0 0 450 350" className={`${side} right-0`}>
+        <Speaker tone="warm" x={130} y={180} turn={-8} size={0.98} {...speakingProps} />
         <Speaker tone="direct" x={318} y={140} turn={8} {...speakingProps} />
-        <OneVoiceSticker x={176} y={54} turn={9} size={0.86} />
-        <Speaker tone="professional" x={286} y={378} turn={6} {...speakingProps} />
-        <YoureInSticker x={128} y={424} turn={-9} size={0.92} />
-        <NotFoundSticker x={378} y={268} turn={10} size={0.78} />
-        <ShapeSticker shape="cursor" fill={INK.sky} x={392} y={420} size={0.9} />
-        <ShapeSticker shape="heart" fill={INK.pink} x={176} y={506} turn={5} size={0.75} />
-        <Spark x={216} y={290} size={0.66} fill={INK.yellow} />
+        <NotFoundSticker x={340} y={300} turn={10} size={0.86} />
         <Spark x={414} y={62} size={0.7} />
-        <Spark x={24} y={330} size={0.6} />
       </svg>
     </>
   );
@@ -72,16 +58,19 @@ export function SideGroups(speakingProps: SpeakingProps) {
 /** One smaller group above the message, for phones and tablets. */
 export function TopGroup(speakingProps: SpeakingProps): ReactNode {
   return (
-    <svg viewBox="0 0 390 196" className="stick-on mx-auto block max-h-[38svh] w-full max-w-115 overflow-visible select-none lg:hidden">
-      <TryAgainSticker x={330} y={30} turn={8} size={0.62} />
-      <OopsSticker x={36} y={42} turn={-12} size={0.56} />
-      <Speaker tone="detailed" x={92} y={112} turn={-6} size={0.6} {...speakingProps} />
-      <Speaker tone="direct" x={246} y={76} turn={7} size={0.62} {...speakingProps} />
-      <Speaker tone="warm" x={176} y={98} turn={-5} size={0.62} {...speakingProps} />
-      <Speaker tone="professional" x={310} y={116} turn={6} size={0.6} {...speakingProps} />
-      <Spark x={132} y={24} size={0.5} />
-      <Spark x={366} y={92} size={0.5} fill={INK.yellow} />
-      <Spark x={22} y={164} size={0.45} fill={INK.yellow} />
+    <svg viewBox="0 0 390 180" className="stick-on mx-auto block max-h-[38svh] w-full max-w-115 overflow-visible select-none lg:hidden">
+      <NothingYetSticker x={76} y={92} turn={-9} size={0.66} />
+      <Speaker tone="warm" x={176} y={88} turn={-8} size={0.7} {...speakingProps} />
+      <Speaker tone="direct" x={274} y={106} turn={7} size={0.7} {...speakingProps} />
+      <TryAgainSticker x={318} y={34} turn={8} size={0.6} />
+      <Spark x={122} y={28} size={0.5} />
+      <Spark x={356} y={98} size={0.5} fill={INK.yellow} />
+      <Spark x={104} y={152} size={0.45} fill={INK.yellow} />
     </svg>
   );
+}
+
+/** The two characters behind the frame's top corners. */
+export function FrameCharacters(speakingProps: SpeakingProps) {
+  return <CornerCharacters isLarge draw={(tone, place) => <Speaker tone={tone} {...place} {...speakingProps} />} />;
 }
