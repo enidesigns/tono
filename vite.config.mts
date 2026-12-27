@@ -8,7 +8,7 @@ import { defineConfig, loadEnv, type Plugin } from "vite";
 
 const requireFile = createRequire(import.meta.url);
 
-const LIVE = "https://tono-ashen.vercel.app";
+const LIVE = "https://tonowrites.vercel.app";
 
 /** Answers /api/generate with the file Vercel uses online. */
 function writer(): Plugin {
