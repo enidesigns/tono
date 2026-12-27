@@ -48,6 +48,9 @@
 }
 @keyframes blink { 50% { transform: scaleY(.08); } }
 
+/* Faint dots behind the previews, like the canvas in a design tool. */
+.dotted { background-image: radial-gradient(circle, var(--dot) 2px, transparent 2.5px); background-size: 22px 22px; background-position: center; }
+
 /* Eyes that follow the mouse. */
 .pupil { transition: transform .16s ease-out; }
 
