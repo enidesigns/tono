@@ -7,7 +7,7 @@ const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
 const TONES = {
   warm: {
     how: 'A kind person talking to you. Always uses contractions, "you" and "we". Short, relaxed sentences. Offers help instead of giving orders.',
-    lines: ["We couldn't renew your book", "Something's not working on our side. Your book is still yours, so give it another go in a minute.", "Nothing on your shelf yet", "Find something you'd love to read and we'll keep it here for you.", "Want to remove this list?", "You won't be able to get it back, so take a second to be sure.", "Your book's renewed. Enjoy it."]
+    lines: ["We couldn't renew your book", "That didn't go through, and it's nothing you did. Want to give it another go?", "Nothing on your shelf yet", "Find something you'd love to read and you'll see it here.", "Want to remove this list?", "You won't be able to get it back, so take a second to be sure.", "Your book's renewed. Enjoy it."]
   },
   professional: {
     how: 'Polished and composed. Complete, formal sentences. No contractions at all. Uses "please" when asking for something. Never chatty.',
@@ -18,8 +18,8 @@ const TONES = {
     lines: ["Not renewed", "Connection lost. Try again.", "No books", "Borrow one to start.", "Remove list?", "This is permanent.", "Renewed."]
   },
   detailed: {
-    how: 'Explains fully. Body text is two or three full sentences: what happened, what it means for the person, and what to do next. Says what is safe and what changes.',
-    lines: ["Your book was not renewed", "The renewal did not reach the library, so your return date has not changed. Your other loans are not affected. Try again now, or renew at the desk before the return date.", "You have not borrowed any books yet", "Every book you borrow appears here with its return date. Search the catalogue to borrow your first one, and you will see how long you can keep it.", "Remove this reading list?", "The list and its notes will be deleted for good. The books themselves stay in the catalogue, so you can still find and borrow them.", "Your book is renewed. The new return date is shown on your shelf."]
+    how: 'Explains fully. Body text is two or three full sentences: what happened, what it means for the person, and what to do next.',
+    lines: ["Your book was not renewed", "The renewal did not reach the library, so your return date has not changed. Try again now, or renew at the desk before the return date.", "You have not borrowed any books yet", "Every book you borrow appears here with its return date. Search the catalogue to borrow your first one, and you will see how long you can keep it.", "Remove this reading list?", "The list and its notes will be deleted for good. The books themselves stay in the catalogue, so you can still find and borrow them.", "Your book is renewed. The new return date is shown on your shelf."]
   }
 };
 
@@ -82,7 +82,7 @@ Writing rules:
 - Buttons and calls to action start with a verb and name the result, in one to three words. Never "OK", "Submit", "Confirm" or "Yes".
 - When something cannot be undone, say so plainly.
 - You only know what the user message tells you. Never promise when a problem will be fixed or that trying again will work: ask the person to try again instead.
-- Never say the product does something by itself (builds, sends, saves, reminds) unless the user message says it does. Describe what the person can do.
+- Never say the product does something by itself (builds, organizes, saves, syncs, reminds) unless the user message says it does. Describe what the person can do.
 - Only say something is safe or unchanged when that follows from what went wrong, such as a page that did not load.
 - Sentence case everywhere, buttons included. No exclamation marks.
 - Never use: oops, uh-oh, whoops, snag, hiccup, heads up, all set, successfully, seamless, journey, elevate.
@@ -96,7 +96,7 @@ ${voice.how}
 These lines are in the right voice, from a library app:
 ${voice.lines.map(line => `- ${line}`).join('\n')}
 
-Write every description, body, subtext, toast and tooltip at the same length and in the same manner as those lines. Generic interface text such as "Failed to save" or "No expenses recorded" is wrong unless the voice is direct. Before answering, check each line: could it have come from the list above? If not, rewrite it.`
+Write every description, body, subtext, toast and tooltip at the same length and in the same manner as those lines. Generic interface text such as "Failed to save" or "No expenses recorded" is wrong unless the voice is direct. Before answering, check each line: could it have come from the list above, and is it true of any product like this one? If not, rewrite it.`
     },
     { role: 'user', content: JSON.stringify({ product, ...context }) }
   ];
