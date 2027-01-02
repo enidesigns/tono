@@ -8,7 +8,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test"
   },
   "dependencies": {
     "@fontsource-variable/hanken-grotesk": "^6.0.0",
@@ -16,14 +17,18 @@
     "@fontsource/bowlby-one": "^6.0.0",
     "@fontsource/caprasimo": "^6.0.0",
     "@fontsource/yellowtail": "^6.0.0",
+    "@modelcontextprotocol/server": "^2.6.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "mcp-handler": "^2.6.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "tailwind-merge": "^3.7.3"
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@iconify-json/lucide": "^1.2.169",
+    "@modelcontextprotocol/client": "^2.6.0",
     "@svgr/core": "^8.1.0",
     "@svgr/plugin-jsx": "^8.1.0",
     "@tailwindcss/vite": "^4.3.5",
