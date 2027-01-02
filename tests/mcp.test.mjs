@@ -129,6 +129,18 @@ test('explains problems, hides the details and does not remember a failure', asy
   assert.ok(!(await tono.write(order())).isError);
 });
 
+test('ends every sentence with one full stop and leaves titles and buttons alone', async () => {
+  const say = async description => {
+    groq = () => Response.json({ choices: [{ message: { content: JSON.stringify({ copy: { 'Error messages': { title: 'not saved', description, action: 'Try again' } } }) } }] });
+    const answer = await (await connect()).write(order({ kinds: ['Error messages'], fresh: true }));
+    return answer.structuredContent.copy['Error messages'];
+  };
+  assert.deepEqual(await say('check your spelling'), { title: 'Not saved', description: 'Check your spelling.', action: 'Try again' });
+  assert.equal((await say('Check your spelling.')).description, 'Check your spelling.');
+  assert.equal((await say('Is the name right?')).description, 'Is the name right?');
+  assert.equal((await say('It says “Try again.”')).description, 'It says “Try again.”');
+});
+
 test('turns away orders that make no sense', async () => {
   const tono = await connect();
   for (const wrong of [{ product: '   ' }, { tone: 'angry' }, { kinds: [] }, { kinds: ['Poems'] }, { product: 'a'.repeat(201) }]) {

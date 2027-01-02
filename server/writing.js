@@ -59,10 +59,14 @@ function schemaOf(shape) {
   };
 }
 
-// Starts every line with a capital letter, whatever the model did.
-function capitalise(value) {
-  if (typeof value === 'string') return value.trim().replace(/^\p{Ll}/u, letter => letter.toUpperCase());
-  return Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, capitalise(inner)]));
+// The fields that hold sentences. Titles, buttons and picture names never end in a full stop.
+const SENTENCES = new Set(['description', 'subtext', 'body', 'message']);
+
+// Starts every line with a capital letter and ends every sentence, whatever the model did.
+function tidy(value, field) {
+  if (typeof value !== 'string') return Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, tidy(inner, key)]));
+  const line = value.trim().replace(/^\p{Ll}/u, letter => letter.toUpperCase());
+  return SENTENCES.has(field) && /[\p{L}\p{N})"”’']$/u.test(line) && !/[.?!]["”’')]$/.test(line) ? `${line}.` : line;
 }
 
 function buildMessages(product, tone, types, context) {
@@ -77,6 +81,9 @@ Writing rules:
 - Errors say what happened, then what to do. Do not blame the person or invent technical causes.
 - Buttons and calls to action start with a verb and name the result, in one to three words. Never "OK", "Submit", "Confirm" or "Yes".
 - When something cannot be undone, say so plainly.
+- You only know what the user message tells you. Never promise when a problem will be fixed or that trying again will work: ask the person to try again instead.
+- Never say the product does something by itself (builds, sends, saves, reminds) unless the user message says it does. Describe what the person can do.
+- Only say something is safe or unchanged when that follows from what went wrong, such as a page that did not load.
 - Sentence case everywhere, buttons included. No exclamation marks.
 - Never use: oops, uh-oh, whoops, snag, hiccup, heads up, all set, successfully, seamless, journey, elevate.
 - No em dashes. Join complete sentences with a full stop, not a comma.
@@ -143,7 +150,7 @@ async function writeCopy({ product, tone, types, context }, key) {
     }
     const copy = JSON.parse(data.choices[0].message.content).copy;
     if (!types.every(type => fits(copy?.[type], SHAPES[type]))) throw new Error('answer has gaps');
-    return capitalise(copy);
+    return tidy(copy);
   } catch (error) {
     console.error('[tono] could not write copy:', error.message);
     throw error instanceof WritingError ? error : new WritingError('SERVER_ERROR', error.message);
