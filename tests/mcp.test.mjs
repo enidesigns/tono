@@ -149,3 +149,30 @@ test('turns away orders that make no sense', async () => {
   }
   assert.equal(asked.length, 0);
 });
+
+test('does not hold a request open for an app waiting for news of changes', async () => {
+  const version = '2026-07-28';
+  const ask = (method, params) => server.fetch(new Request('http://tono.test/api/mcp', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', 'mcp-protocol-version': version, 'mcp-method': method },
+    body: JSON.stringify({
+      jsonrpc: '2.0',
+      id: 1,
+      method,
+      params: {
+        ...params,
+        _meta: {
+          'io.modelcontextprotocol/protocolVersion': version,
+          'io.modelcontextprotocol/clientInfo': { name: 'test', version: '1' },
+          'io.modelcontextprotocol/clientCapabilities': {},
+        },
+      },
+    }),
+  }));
+  const about = await (await ask('server/discover')).json();
+  assert.equal(about.result.capabilities.tools.listChanged, false);
+  const listening = await ask('subscriptions/listen', { notifications: { toolsListChanged: true } });
+  assert.equal(listening.status, 200);
+  const ended = await Promise.race([listening.text().then(() => true), new Promise(done => setTimeout(done, 2000, false))]);
+  assert.ok(ended, 'the request stayed open');
+});

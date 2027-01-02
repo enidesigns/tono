@@ -120,7 +120,12 @@ const handler = createMcpHandler(
       },
     );
   },
-  { serverInfo: { name: 'tono', version: '1.0.0' } },
+  {
+    serverInfo: { name: 'tono', version: '1.0.0' },
+    // Tono's one tool never changes while it runs, so don't invite apps to wait for news of changes:
+    // each one waiting held a request open until Vercel cut it off after five minutes.
+    capabilities: { tools: { listChanged: false } },
+  },
 );
 
 export default { fetch: handler };
