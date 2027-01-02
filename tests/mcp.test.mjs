@@ -85,32 +85,32 @@ test('gives the same order back without asking again, unless asked for fresh wor
   assert.equal(asked.length, 2);
 });
 
-test('stops one caller at 5 a minute and lets others carry on', async () => {
+test('stops one caller at 20 a minute and lets others carry on', async () => {
   const one = await connect('1.1.1.1');
-  const answers = await Promise.all(Array.from({ length: 8 }, (_, i) => one.write(order({ product: `App ${i}` }))));
+  const answers = await Promise.all(Array.from({ length: 23 }, (_, i) => one.write(order({ product: `App ${i}` }))));
   assert.equal(answers.filter(answer => answer.isError).length, 3);
   assert.match(answers.find(answer => answer.isError).content[0].text, /Wait a minute/);
   assert.ok(!(await (await connect('2.2.2.2')).write(order({ product: 'Other app' }))).isError);
-  assert.equal(asked.length, 6);
+  assert.equal(asked.length, 21);
 });
 
-test('stops everyone together at 10 a minute', async () => {
-  const people = await Promise.all(Array.from({ length: 15 }, (_, i) => connect(`3.3.3.${i}`)));
+test('stops everyone together at 30 a minute', async () => {
+  const people = await Promise.all(Array.from({ length: 35 }, (_, i) => connect(`3.3.3.${i}`)));
   const answers = await Promise.all(people.map((person, i) => person.write(order({ product: `App ${i}` }))));
-  assert.equal(answers.filter(answer => !answer.isError).length, 10);
-  assert.equal(asked.length, 10);
+  assert.equal(answers.filter(answer => !answer.isError).length, 30);
+  assert.equal(asked.length, 30);
 });
 
-test('starts again after a minute, and stops at 50 a day', async () => {
+test('starts again after a minute, and stops at 200 a day', async () => {
   const tono = await connect();
   let now = Date.now();
   mock.method(Date, 'now', () => now);
   let wrote = 0;
-  for (let i = 0; i < 70; i++) {
+  for (let i = 0; i < 220; i++) {
     if (!(await tono.write(order({ product: `App ${i}` }))).isError) wrote++;
-    now += 13_000;
+    now += 4_000;
   }
-  assert.equal(wrote, 50);
+  assert.equal(wrote, 200);
   assert.match((await tono.write(order({ product: 'One more' }))).content[0].text, /today/);
   now += 24 * 60 * 60_000;
   assert.ok(!(await tono.write(order({ product: 'Next day' }))).isError);

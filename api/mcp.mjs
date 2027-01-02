@@ -11,7 +11,8 @@ const DAY = 24 * 60 * MINUTE;
 
 // How much the MCP may write. Each server copy counts on its own, so the limits on the MCP's
 // own Groq project are what hold when there is more than one copy.
-export const LIMITS = { caller: 5, minute: 10, day: 50 };
+// Everyone using Claude arrives from Anthropic's addresses and counts as one caller, so that limit is roomy.
+export const LIMITS = { caller: 20, minute: 30, day: 200 };
 const callers = new Map();
 let written = [];
 
