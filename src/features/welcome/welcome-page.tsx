@@ -38,7 +38,20 @@ export function WelcomePage({ writer }: { writer: Writer }) {
             Tono writes the small words in your app, so every one sounds like you.
           </p>
           <Button size="hero" className="rise mt-7 [animation-delay:380ms]" onClick={() => goTo("/write")}>Start writing <ArrowIcon className="arrow-next" /></Button>
-          <p className="rise mt-3 [animation-delay:440ms] text-[15px] text-muted-foreground">Free. No sign up.</p>
+          <p className="rise mt-3 [animation-delay:440ms] text-[15px] text-muted-foreground">
+            Free. No sign up.{" "}
+            <a
+              href="/claude"
+              className="rounded font-semibold whitespace-nowrap text-foreground underline underline-offset-4 outline-none focus-visible:ring-3 focus-visible:ring-ring"
+              onClick={(event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+                event.preventDefault();
+                goTo("/claude");
+              }}
+            >
+              Use it in Claude
+            </a>
+          </p>
         </section>
       </div>
 

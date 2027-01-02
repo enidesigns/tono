@@ -1,7 +1,8 @@
 // Knows which page is open, and moves between pages without reloading.
 import { useSyncExternalStore } from "react";
 
-export type Path = "/" | "/write" | "/words";
+const PAGES = ["/", "/write", "/words", "/claude"] as const;
+export type Path = (typeof PAGES)[number];
 
 export function usePath(): Path {
   return useSyncExternalStore(
@@ -9,7 +10,7 @@ export function usePath(): Path {
       window.addEventListener("popstate", onChange);
       return () => window.removeEventListener("popstate", onChange);
     },
-    () => (["/write", "/words"].includes(location.pathname) ? (location.pathname as Path) : "/"),
+    () => PAGES.find((page) => page === location.pathname) ?? "/",
   );
 }
 
